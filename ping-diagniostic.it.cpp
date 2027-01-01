@@ -2264,6 +2264,15 @@ static FrameworkElement FindStartAnchor(View& v) {
     return search ? search : start;
 }
 
+static bool LayoutOffsetWithin(FrameworkElement const& el, FrameworkElement const& top,
+                               double& x, double& y);
+
+static double XOf(FrameworkElement const& el, FrameworkElement const& top) {
+    double x = 0, y = 0;
+    if (LayoutOffsetWithin(el, top, x, y)) return x;
+    return el.TransformToVisual(top).TransformPoint({0, 0}).X;
+}
+
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
 // In start mode lo spazio si apre col margine destro dell'anchor; in tray mode col margine
 // destro del repeater, così la lista app finisce prima e il tray non si muove (stessa
@@ -2283,6 +2292,46 @@ static void UpdateAnchor(View& v) {
     }
     // Spazio riservato: il pulsante più un gap su ciascun lato.
     double gap = v.button.Width() + g_cfg.gapLeft + g_cfg.gap;
+    if (!g_cfg.atStart) {
+        // Il repeater non arriva al tray: lo spazio libero va calibrato, altrimenti resta
+        // un buco fra ultima app e pulsante. La fine delle app è (costante - margine destro),
+        // quindi il margine giusto si ricava in un colpo: margine = P - want, con P misurato.
+        if (!v.tray) return;
+        double tx = XOf(v.tray, v.rootGrid);
+        double appEnd = 0;
+        int n = VisualTreeHelper::GetChildrenCount(v.repeater);
+        for (int i = 0; i < n; i++) {
+            auto c = VisualTreeHelper::GetChild(v.repeater, i).try_as<FrameworkElement>();
+            if (!c || c.ActualWidth() < 1) continue;
+            bool isTray = false;
+            for (DependencyObject p = c; p && !isTray; p = VisualTreeHelper::GetParent(p))
+                isTray = p == v.tray;
+            if (isTray) continue;
+            appEnd = std::max(appEnd, XOf(c, v.rootGrid) + c.ActualWidth());
+        }
+        if (appEnd < 1) return;
+        double cur = anchor.Margin().Right;
+        double P = appEnd + cur;  // fine del repeater senza margine
+        double want = tx - v.button.Width() - g_cfg.gap - g_cfg.gapLeft;
+        want = std::max(want, 0.0);
+        double mRight = std::max(0.0, P - want);
+        if (std::abs(mRight - cur) > 0.5) {
+            if (v.gapPasses >= 40) {
+                if (GetTickCount64() - v.gapSince > 1000)
+                    v.gapPasses = 0;
+                else
+                    return;
+            }
+            Thickness m2 = anchor.Margin();
+            m2.Right = mRight;
+            if (v.gapPasses == 0) v.gapSince = GetTickCount64();
+            anchor.Margin(m2);
+            v.gapPasses++;
+            Wh_Log(L"Gap: cur=%.1f appEnd=%.1f P=%.1f want=%.1f right=%.1f", cur, appEnd, P,
+                   want, mRight);
+        }
+        return;
+    }
     if (v.gapPasses >= 40) {
         if (GetTickCount64() - v.gapSince > 1000)
             v.gapPasses = 0;
@@ -2324,17 +2373,11 @@ static void Place(View& v) {
     double x;
     if (g_cfg.atStart) {
         if (!v.anchor) return;
-        double ax = 0, ay = 0;
-        if (!LayoutOffsetWithin(v.anchor, v.rootGrid, ax, ay))
-            ax = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
-        x = ax + v.anchor.ActualWidth() + g_cfg.gapLeft;
+        x = XOf(v.anchor, v.rootGrid) + v.anchor.ActualWidth() + g_cfg.gapLeft;
     } else {
         if (!v.tray) return;
-        double ax = 0, ay = 0;
-        if (!LayoutOffsetWithin(v.tray, v.rootGrid, ax, ay))
-            ax = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
         // Adiacente al tray: il pulsante finisce esattamente dove inizia il tray.
-        x = ax - v.button.Width() - g_cfg.gap;
+        x = XOf(v.tray, v.rootGrid) - v.button.Width() - g_cfg.gap;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
 }
