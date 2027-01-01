@@ -75,10 +75,10 @@ Taskbar Fluent Media Player di Salyts (licenza MIT).
   - tray: A destra, prima dell'area di notifica e dell'orologio
 - showText: true
   $name: Mostra il numero sul pulsante
-- gapLeft: 4
+- gapLeft: 0
   $name: Spazio a sinistra del pulsante (px)
   $description: Spazio fra il pulsante e l'elemento che lo precede (Start o l'ultima app)
-- gap: 4
+- gap: 0
   $name: Spazio a destra del pulsante (px)
   $description: Spazio fra il pulsante e l'elemento che lo segue (la prima app o il tray)
 - greenMax: 50
@@ -131,8 +131,8 @@ struct Config {
     int yellowMax = 80;
     int busyKBs = 2000;
     int logDays = 90;
-    int gap = 4;
-    int gapLeft = 4;
+    int gap = 0;
+    int gapLeft = 0;
     std::wstring target = L"1.1.1.1";
 };
 
@@ -2264,27 +2264,12 @@ static FrameworkElement FindStartAnchor(View& v) {
     return search ? search : start;
 }
 
-// Item del repeater che contiene il tray: il primo che non è un pulsante app.
-// Serve a non confondere il tray con l'ultima app.
-static FrameworkElement FindTrayItem(View& v) {
-    if (!v.tray) return nullptr;
-    try {
-        DependencyObject cur = v.tray;
-        while (auto parent = VisualTreeHelper::GetParent(cur)) {
-            if (parent == v.repeater) return cur.try_as<FrameworkElement>();
-            cur = parent;
-        }
-    } catch (...) {
-    }
-    return nullptr;
-}
-
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
 // In start mode lo spazio si apre col margine destro dell'anchor; in tray mode col margine
-// sinistro dell'item del tray, così la lista app si accorcia e il pulsante sta subito prima
-// del tray. Il gap è la distanza dal tray.
+// destro del repeater, così la lista app finisce prima e il tray non si muove (stessa
+// tecnica di taskbar-margin).
 static void UpdateAnchor(View& v) {
-    auto anchor = g_cfg.atStart ? FindStartAnchor(v) : FindTrayItem(v);
+    auto anchor = g_cfg.atStart ? FindStartAnchor(v) : v.repeater;
     if (!anchor) return;
     if (anchor != v.anchor) {
         ReleaseGap(v);
@@ -2305,10 +2290,7 @@ static void UpdateAnchor(View& v) {
             return;
     }
     Thickness m = v.anchorMargin;
-    if (g_cfg.atStart)
-        m.Right += gap;
-    else
-        m.Left += gap;
+    m.Right += gap;
     // Riassegnare solo se il margine reale è diverso: la barra può riscriverlo.
     Thickness cur = anchor.Margin();
     if (std::abs(cur.Right - m.Right) > 0.5 || std::abs(cur.Left - m.Left) > 0.5) {
