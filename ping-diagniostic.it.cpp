@@ -2290,14 +2290,10 @@ static FrameworkElement FindLastApp(View& v) {
 }
 
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
-// In modalità tray il pulsante si posiziona rispetto all'ultima app, quindi lo spazio fra
-// app e pulsante è esattamente il gap: qui non serve riservare nulla.
+// In start mode lo spazio si apre col margine destro dell'anchor; in tray mode col margine
+// sinistro dell'item del tray, così la lista app si accorcia e il pulsante resta nel buco.
 static void UpdateAnchor(View& v) {
-    if (!g_cfg.atStart) {
-        ReleaseGap(v);
-        return;
-    }
-    auto anchor = FindStartAnchor(v);
+    auto anchor = g_cfg.atStart ? FindStartAnchor(v) : FindTrayItem(v);
     if (!anchor) return;
     if (anchor != v.anchor) {
         ReleaseGap(v);
@@ -2309,7 +2305,8 @@ static void UpdateAnchor(View& v) {
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
                Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
-    double gap = v.button.Width() + g_cfg.gap;
+    // Spazio riservato: il pulsante più un gap su ciascun lato.
+    double gap = v.button.Width() + 2 * g_cfg.gap;
     if (v.gapPasses >= 40) {
         if (GetTickCount64() - v.gapSince > 1000)
             v.gapPasses = 0;
@@ -2317,7 +2314,10 @@ static void UpdateAnchor(View& v) {
             return;
     }
     Thickness m = v.anchorMargin;
-    m.Right += gap;
+    if (g_cfg.atStart)
+        m.Right += gap;
+    else
+        m.Left += gap;
     // Riassegnare solo se il margine reale è diverso: la barra può riscriverlo.
     Thickness cur = anchor.Margin();
     if (std::abs(cur.Right - m.Right) > 0.5 || std::abs(cur.Left - m.Left) > 0.5) {
