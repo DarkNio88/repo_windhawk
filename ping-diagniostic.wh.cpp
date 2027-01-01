@@ -3284,10 +3284,12 @@ static void CreateView(HWND taskbar) {
     Canvas::SetZIndex(v.button, 1000);
     root.Children().Append(v.button);
 
+    // Dentro LayoutUpdated si muove solo il pulsante (trasformazione, non riavvia il layout).
+    // Il margine del repeater si regola dal timer: scriverlo qui riavvia il layout e la
+    // barra va in ricorsione fino al crash.
     v.layout = root.LayoutUpdated(winrt::auto_revoke, [](IInspectable const&, IInspectable const&) {
         if (g_unloading || !g_view) return;
         try {
-            UpdateAnchor(*g_view);
             Place(*g_view);
         } catch (...) {
         }
