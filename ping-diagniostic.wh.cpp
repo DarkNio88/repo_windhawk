@@ -1,12 +1,11 @@
 // ==WindhawkMod==
 // @id              ping-diagnostics-fork
 // @name            Ping Diagnostics - Fork
-// @name:pl-PL      Diagnoza pingu - Fork
-// @description     A taskbar button with the current ping and a window that shows what causes connection problems: the router, the ISP or an app, plus Wi-Fi networks, ports in use and a problem log
-// @description:pl-PL Guzik na pasku zadań z aktualnym pingiem i okienkiem, które pokazuje, skąd biorą się problemy z internetem: router, dostawca czy program, a także sieci Wi-Fi, zajęte porty i dziennik problemów
+// @name:it-IT      Diagnostica ping - Fork
+// @description     Un pulsante sulla barra delle applicazioni con il ping attuale e una finestrella che mostra da cosa dipendono i problemi di connessione: router, provider o un programma, più reti Wi-Fi, porte in uso e cronologia dei problemi
 // @version         1.0
-// @author          Parallax373
-// @github          https://github.com/Parallax373
+// @author          DarkNio
+// @github          https://github.com/DarkNio
 // @license         MIT
 // @include         explorer.exe
 // @include         windhawk.exe
@@ -15,104 +14,86 @@
 
 // ==WindhawkModReadme==
 /*
-# Ping Diagnostics
+# Diagnostica ping
 
-A taskbar button shows the current ping. Clicking it opens a small window that says
-what is wrong and what to do about it.
+Un pulsante sulla barra delle applicazioni mostra il ping attuale. Cliccandolo si apre
+una finestrella che dice cos'è che non va e cosa fare al riguardo.
 
-![Ping Diagnostics](https://raw.githubusercontent.com/Parallax373/windhawk-mods/images/ping-diagnostics.png)
+![Ping Diagnostics](https://raw.githubusercontent.com/DarkNio/windhawk-mods/images/ping-diagnostics.png)
 
-* **Cause**: the router, the ISP, a busy connection, or just one slow server. Hover over
-  the icons to see the response time of each part of the route.
-* **Advice**: whether restarting the router or closing an app is going to help.
-* **Internet usage**: which apps are using the connection right now.
-* **Wi-Fi networks**: connect, disconnect, and turn Wi-Fi on or off.
-* **Ports in use**: which app is using a port, with an option to end it.
-* **Problem history**: when a problem happened, how long it lasted, the ping and the
-  cause. It's a CSV file separated by semicolons, kept
-  separately for each user of the PC.
+* **Causa**: il router, il provider, una connessione congestionata o semplicemente un
+  server lento. Passa il mouse sulle icone per vedere il tempo di risposta di ogni
+  tratto del percorso.
+* **Consiglio**: se riavviare il router o chiudere un programma può servire.
+* **Uso di internet**: quali programmi stanno usando la connessione in questo momento.
+* **Reti Wi-Fi**: connetti, disconnetti e attiva o disattiva il Wi-Fi.
+* **Porte in uso**: quale programma sta usando una porta, con l'opzione di terminarlo.
+* **Cronologia problemi**: quando è successo un problema, quanto è durato, il ping e la
+  causa. È un file CSV separato da punti e virgola, tenuto separato per ogni utente del
+  PC.
 
-The interface is available in English and Polish.
+## Da sapere
 
-## Good to know
+* Serve Windows 11. L'uso di internet per programma richiede una versione recente.
+  Include il traffico locale tra programmi dello stesso PC e il traffico dei servizi di
+  Windows compare come una sola voce.
+* Mentre il mod è attivo, esegue il ping a quattro indirizzi una volta al secondo,
+  anche con la finestra chiusa: il router, il primo dispositivo del provider, l'indirizzo
+  scelto (1.1.1.1 di default) e 8.8.8.8, oppure 9.9.9.9 se l'indirizzo scelto è 8.8.8.8.
+  Il secondo indirizzo non si può cambiare. Solo disattivando il mod i ping si fermano.
+  Non invia nessun altro dato.
+* Windows mostra l'elenco delle reti Wi-Fi solo quando la posizione è attiva nelle
+  Impostazioni.
+* Connettendosi a una nuova rete Wi-Fi si crea un normale profilo di rete Windows con la
+  password. Windows lo rende disponibile a tutti gli utenti del PC e si connette
+  automaticamente alla rete. Il profilo e lo stato del Wi-Fi restano anche dopo aver
+  disattivato il mod. I profili si possono rimuovere in Impostazioni > Rete e internet >
+  Wi-Fi.
+* La misurazione gira in un processo `windhawk.exe` separato. Il pulsante, la finestra e
+  l'uso per programma sono in Explorer.
 
-* Windows 11 is required. Internet usage per app requires a recent version. It
-  includes local traffic between programs on the same PC, and traffic of Windows
-  services is shown as a single entry.
-* While the mod is enabled, it pings four addresses once a second, also when the window is
-  closed: the router, the first device of the ISP, the chosen address (1.1.1.1 by default)
-  and 8.8.8.8, or 9.9.9.9 if 8.8.8.8 is the chosen address. The second address can't be
-  changed. Only disabling the mod stops the pings. It doesn't send any other data.
-* Windows shows the list of Wi-Fi networks only when location is turned on in Settings.
-* Connecting to a new Wi-Fi network creates a regular Windows network profile with the
-  password. Windows makes it available to all users of the PC and connects to the network
-  automatically. The profile, and Wi-Fi being turned on or off, remain after the mod is
-  disabled. Profiles can be removed in Settings > Network & internet > Wi-Fi.
-* Measuring runs in a separate `windhawk.exe` process. The button, the window and the
-  per-app usage are in Explorer.
+## Stile
 
-## Styling
-
-The window uses the Windows theme and can be styled with the Windows 11 Taskbar Styler
-mod: `Button#PingDiagButton`, `FontIcon#PingDiagIcon`, `TextBlock#PingDiagText`,
+La finestra usa il tema di Windows e si può personalizzare con il mod Windows 11 Taskbar
+Styler: `Button#PingDiagButton`, `FontIcon#PingDiagIcon`, `TextBlock#PingDiagText`,
 `Border#PingDiagPanel`, `TextBlock#PingDiagTitle`, `TextBlock#PingDiagSubtitle`,
 `FontIcon#PingDiagCauseIcon`, `TextBlock#PingDiagPing`.
 
-Example: target `Border#PingDiagPanel`, style `CornerRadius=12`.
+Esempio: target `Border#PingDiagPanel`, stile `CornerRadius=12`.
 
-## Credits
+## Ringraziamenti
 
-Access to the taskbar's XAML tree is based on the method used in Taskbar Fluent Media
-Player by Salyts (MIT license).
+L'accesso all'albero XAML della barra delle applicazioni si basa sul metodo usato in
+Taskbar Fluent Media Player di Salyts (licenza MIT).
 */
-// ==/WindhawkModReadme==
-
 // ==WindhawkModSettings==
 /*
 - position: start
-  $name: Button position
-  $name:pl-PL: Położenie guzika
+  $name: Posizione del pulsante
   $options:
-  - start: Next to Start and search
-  - tray: On the right, before the tray and clock
-  $options:pl-PL:
-  - start: Obok Startu i wyszukiwarki
-  - tray: Po prawej, przed zasobnikiem i zegarem
+  - start: Accanto a Start e alla ricerca
+  - tray: A destra, prima dell'area di notifica e dell'orologio
 - showText: true
-  $name: Show the number on the button
-  $name:pl-PL: Pokazuj liczbę na guziku
-- language: auto
-  $name: Language
-  $name:pl-PL: Język
-  $options:
-  - auto: Same as Windows
-  - en: English
-  - pl: Polski
-  $options:pl-PL:
-  - auto: Taki jak Windows
-  - en: English
-  - pl: Polski
+  $name: Mostra il numero sul pulsante
+- gapLeft: 0
+  $name: Spazio a sinistra del pulsante (px)
+  $description: Spazio fra il pulsante e l'elemento che lo precede (Start o l'ultima app)
+- gap: 0
+  $name: Spazio a destra del pulsante (px)
+  $description: Spazio fra il pulsante e l'elemento che lo segue (la prima app o il tray)
 - greenMax: 50
-  $name: Green up to (ms)
-  $name:pl-PL: Zielony do (ms)
+  $name: Verde fino a (ms)
 - yellowMax: 80
-  $name: Yellow up to (ms)
-  $name:pl-PL: Żółty do (ms)
-  $description: Above this value the ping is red and the problem is logged
-  $description:pl-PL: Powyżej tej wartości ping jest czerwony, a problem trafia do dziennika
+  $name: Giallo fino a (ms)
+  $description: Oltre questo valore il ping è rosso e il problema finisce nel log
 - target: 1.1.1.1
-  $name: Address to ping
-  $name:pl-PL: Adres do pomiaru pingu
-  $description: An IPv4 address, e.g. of a game server
-  $description:pl-PL: Adres IPv4, np. serwera gry
+  $name: Indirizzo da pingare
+  $description: Un indirizzo IPv4, ad esempio di un server di gioco
 - busyKBs: 2000
-  $name: Heavy traffic from (KB/s)
-  $name:pl-PL: Duży ruch na łączu od (KB/s)
-  $description: When the ping is high and the traffic exceeds this value, the cause is a busy connection
-  $description:pl-PL: Gdy ping jest wysoki, a ruch przekracza tę wartość, przyczyną jest obciążone łącze
+  $name: Traffico elevato da (KB/s)
+  $description: Quando il ping è alto e il traffico supera questo valore, la causa è una connessione congestionata
 - logDays: 90
-  $name: Days to keep the log
-  $name:pl-PL: Ile dni trzymać dziennik
+  $name: Giorni di conservazione del log
 */
 // ==/WindhawkModSettings==
 
@@ -143,13 +124,6 @@ Player by Salyts (MIT license).
 // Shared: settings, state in shared memory, log
 // ============================================================================
 
-static bool g_polish;  // set together with the other settings
-
-// Text in the interface language.
-static PCWSTR T(PCWSTR english, PCWSTR polish) {
-    return g_polish ? polish : english;
-}
-
 struct Config {
     bool atStart = true;
     bool showText = true;
@@ -157,6 +131,8 @@ struct Config {
     int yellowMax = 80;
     int busyKBs = 2000;
     int logDays = 90;
+    int gap = 0;
+    int gapLeft = 0;
     std::wstring target = L"1.1.1.1";
 };
 
@@ -164,8 +140,6 @@ static Config LoadConfig() {
     Config c;
     auto position = WindhawkUtils::StringSetting::make(L"position");
     c.atStart = wcscmp(position, L"tray") != 0;
-    auto language = WindhawkUtils::StringSetting::make(L"language");
-    g_polish = !wcscmp(language, L"pl") || (wcscmp(language, L"en") && PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_POLISH);
     auto target = WindhawkUtils::StringSetting::make(L"target");
     if (*target.get()) c.target = target.get();
     c.showText = Wh_GetIntSetting(L"showText") != 0;
@@ -173,18 +147,20 @@ static Config LoadConfig() {
     c.yellowMax = std::max(c.greenMax, Wh_GetIntSetting(L"yellowMax"));
     c.busyKBs = std::max(1, Wh_GetIntSetting(L"busyKBs"));
     c.logDays = std::max(1, Wh_GetIntSetting(L"logDays"));
+    c.gap = std::clamp(Wh_GetIntSetting(L"gap"), 0, 64);
+    c.gapLeft = std::clamp(Wh_GetIntSetting(L"gapLeft"), 0, 64);
     return c;
 }
 
 enum State : int {
     stMeasuring,
     stOk,
-    stRouter,      // the first segment is slow or drops packets
-    stNoRouter,    // the router doesn't respond at all
-    stBusy,        // heavy traffic on the connection
-    stIsp,         // high ping only past the router
-    stNoInternet,  // the router responds, the internet doesn't
-    stServer,      // only the chosen address is slow
+    stRouter,      // il primo tratto è lento o perde pacchetti
+    stNoRouter,    // il router non risponde affatto
+    stBusy,        // traffico elevato sulla connessione
+    stIsp,         // ping alto solo oltre il router
+    stNoInternet,  // il router risponde, internet no
+    stServer,      // solo l'indirizzo scelto è lento
     stCount
 };
 
@@ -192,19 +168,19 @@ struct StateText {
     PCWSTR title;
     PCWSTR subtitle;
     PCWSTR glyph;
-    int badSegment;  // 1 PC-router, 2 router-ISP, 3 ISP-internet, 0 none
+    int badSegment;  // 1 PC-router, 2 router-provider, 3 provider-internet, 0 nessuno
 };
 
 static StateText GetStateText(int state) {
     const StateText texts[stCount] = {
-        {T(L"Measuring", L"Trwa pomiar"), T(L"Results in a few seconds", L"Wynik za kilka sekund"), L"\xE774", 0},
-        {T(L"Internet is working fine", L"Internet działa prawidłowo"), T(L"No problems detected", L"Nie wykryto problemów"), L"\xE73E", 0},
-        {T(L"Router problem", L"Problem z routerem"), T(L"Check the cable or Wi-Fi", L"Sprawdź kabel lub Wi-Fi"), L"\xE701", 1},
-        {T(L"No connection to the router", L"Brak połączenia z routerem"), T(L"Check the cable or Wi-Fi", L"Sprawdź kabel lub Wi-Fi"), L"\xE701", 1},
-        {T(L"The connection is busy", L"Łącze jest obciążone"), T(L"Heavy traffic raises the ping", L"Duży ruch zwiększa ping"), L"\xE896", 2},
-        {T(L"ISP problem", L"Problem u dostawcy"), T(L"This PC and the router work fine", L"Laptop i router działają prawidłowo"), L"\xEC05", 3},
-        {T(L"No internet", L"Brak internetu"), T(L"The router works, the ISP doesn't respond", L"Router działa, dostawca nie odpowiada"), L"\xEC05", 2},
-        {T(L"Slow target server", L"Wolny serwer docelowy"), T(L"Other connections are fine", L"Pozostałe połączenia są prawidłowe"), L"\xE774", 3},
+        {L"Misurazione", L"Risultato tra qualche secondo", L"\xE774", 0},
+        {L"Internet funziona regolarmente", L"Nessun problema rilevato", L"\xE73E", 0},
+        {L"Problema con il router", L"Controlla cavo o Wi-Fi", L"\xE701", 1},
+        {L"Nessuna connessione al router", L"Controlla cavo o Wi-Fi", L"\xE701", 1},
+        {L"La connessione è congestionata", L"Traffico elevato aumenta il ping", L"\xE896", 2},
+        {L"Problema del provider", L"Questo PC e il router funzionano correttamente", L"\xEC05", 3},
+        {L"Nessun internet", L"Il router funziona, il provider non risponde", L"\xEC05", 2},
+        {L"Server di destinazione lento", L"Le altre connessioni sono ok", L"\xE774", 3},
     };
     return texts[state];
 }
@@ -218,41 +194,41 @@ struct AppUse {
 constexpr int kMaxApps = 5;
 
 struct Snapshot {
-    alignas(8) ULONGLONG tick;  // GetTickCount64 of the last measurement
+    alignas(8) ULONGLONG tick;  // GetTickCount64 dell'ultima misurazione
     int state;
-    int ping;  // ms, -1 when there is no response
+    int ping;  // ms, -1 se non c'è risposta
     int router;
     int isp;
     int jitter;
-    int loss;  // percent
+    int loss;  // percentuale
     int rxKBs;
     int txKBs;
     DWORD pid;
-    int hasUsage;    // 1 when per-app usage is available
+    int hasUsage;    // 1 se l'uso per programma è disponibile
     int appCount;
-    int dominant;  // 1 when the first app causes most of the traffic
+    int dominant;  // 1 se il primo programma causa la maggior parte del traffico
     AppUse apps[kMaxApps];
 };
 
 struct SharedBlock {
-    volatile LONG seq;  // odd value: write in progress
+    volatile LONG seq;  // valore dispari: scrittura in corso
     Snapshot snap;
 };
-// windhawk.exe is 32-bit and Explorer is 64-bit, so the layout must match.
+// windhawk.exe è a 32 bit ed Explorer a 64 bit: il layout deve coincidere.
 static_assert(offsetof(SharedBlock, snap) == 8 && offsetof(Snapshot, apps) == 56 &&
               sizeof(Snapshot) == 3200);
 
-// Answers "what should I do?": restart the router, close an app or wait.
+// Risponde a "cosa devo fare?": riavviare il router, chiudere un programma o attendere.
 struct Advice {
-    std::wstring restart = T(L"No", L"Nie"), program = T(L"No", L"Nie");
-    std::wstring note;  // one sentence of explanation, or empty
+    std::wstring restart = L"No", program = L"No";
+    std::wstring note;  // una frase di spiegazione, o vuota
     bool doRestart = false, doClose = false;
 };
 
 class Advisor {
    public:
-    static constexpr ULONGLONG kRestartAfterMs = 120000;  // a short spike doesn't call for a restart
-    static constexpr ULONGLONG kHoldMs = 15000;           // apps download in bursts
+    static constexpr ULONGLONG kRestartAfterMs = 120000;  // un picco breve non giustifica un riavvio
+    static constexpr ULONGLONG kHoldMs = 15000;           // i programmi scaricano a raffica
 
     Advice Update(Snapshot const& s, Config const& cfg, ULONGLONG now) {
         Advice a;
@@ -268,19 +244,19 @@ class Advisor {
         }
         bool busy = busyAt_ && now - busyAt_ <= kHoldMs;
 
-        // A saturated connection slows the router's replies too, so the app comes first.
+        // Una connessione satura rallenta anche le risposte del router, quindi viene prima il programma.
         if (s.state == stBusy || (s.state == stRouter && busy)) {
-            since_ = 0;  // time spent saturated doesn't point to a router fault
+            since_ = 0;  // il tempo passato saturi non indica un guasto del router
             if (names_.empty()) {
-                a.program = T(L"Unknown", L"Nie wiadomo");
-                a.note = s.hasUsage ? T(L"Can't tell which app is using the connection.", L"Nie widać, który program obciąża łącze.")
-                                  : T(L"Per-app usage isn't available in this version of Windows.", L"Ta wersja Windows nie podaje ruchu programów.");
-            } else if (names_ == T(L"Windows services", L"Usługi Windows")) {
-                a.note = T(L"Windows is using the connection, usually for updates. Wait or pause them in Settings.", L"Łącze obciąża Windows, zwykle to aktualizacje. Poczekaj albo wstrzymaj je w Ustawieniach.");
+                a.program = L"Sconosciuto";
+                a.note = s.hasUsage ? L"Impossibile capire quale programma occupa la connessione."
+                                  : L"Questa versione di Windows non fornisce il traffico per programma.";
+            } else if (names_ == L"Servizi di Windows") {
+                a.note = L"Windows sta usando la connessione, di solito per gli aggiornamenti. Attendi o mettili in pausa nelle Impostazioni.";
             } else {
-                a.program = T(L"Yes, ", L"Tak, ") + names_;
+                a.program = L"Sì, " + names_;
                 a.doClose = true;
-                a.note = T(L"Pausing its downloads or uploads is enough.", L"Możesz też tylko wstrzymać pobieranie lub wysyłanie.");
+                a.note = L"Basta mettere in pausa download o upload.";
             }
             return a;
         }
@@ -290,41 +266,41 @@ class Advisor {
             case stNoRouter:
             case stNoInternet:
                 if (!longEnough) {
-                    a.restart = T(L"Not yet", L"Jeszcze nie");
+                    a.restart = L"Non ancora";
                     a.note = s.state == stNoInternet
-                                 ? T(L"Wait 2 minutes, it may come back by itself.", L"Poczekaj 2 minuty, internet może sam wrócić.")
-                                 : T(L"Check the cable or Wi-Fi first and wait 2 minutes.", L"Najpierw sprawdź kabel lub Wi-Fi i poczekaj 2 minuty.");
+                                 ? L"Attendi 2 minuti, potrebbe tornare da solo."
+                                 : L"Controlla prima cavo o Wi-Fi e attendi 2 minuti.";
                 } else {
-                    a.restart = T(L"Yes", L"Tak");
+                    a.restart = L"Sì";
                     a.doRestart = true;
-                    a.note = T(L"Unplug the router for 30 seconds. If that doesn't help, ", L"Wyłącz router z prądu na 30 sekund. Jeśli to nie pomoże, ");
-                    a.note += s.state == stNoInternet ? T(L"call your ISP.", L"zadzwoń do dostawcy.")
-                                                      : T(L"check the cable or Wi-Fi.", L"sprawdź kabel lub Wi-Fi.");
+                    a.note = L"Scollega il router dalla corrente per 30 secondi. Se non basta, ";
+                    a.note += s.state == stNoInternet ? L"contatta il provider."
+                                                      : L"controlla cavo o Wi-Fi.";
                 }
                 break;
             case stIsp:
                 if (s.isp > cfg.greenMax) {
-                    a.restart = T(L"Might help", L"Może pomóc");
-                    a.note = T(L"The delay is between the router and the ISP. If a restart doesn't help, report it to the ISP.", L"Opóźnienie powstaje między routerem a dostawcą. Jeśli restart nie pomoże, zgłoś to dostawcy.");
+                    a.restart = L"Potrebbe aiutare";
+                    a.note = L"Il ritardo è tra router e provider. Se il riavvio non basta, segnalalo al provider.";
                 } else {
-                    a.restart = T(L"Won't help", L"Nie pomoże");
-                    a.note = T(L"The problem is outside your home. If it doesn't go away, report it to the ISP.", L"Problem jest poza domem. Jeśli nie minie, zgłoś to dostawcy.");
+                    a.restart = L"Non aiuterà";
+                    a.note = L"Il problema è fuori casa. Se non passa, segnalalo al provider.";
                 }
                 break;
             case stServer:
-                a.note = T(L"Only one server is slow. Wait or choose another one.", L"Wolny jest tylko jeden serwer. Poczekaj albo wybierz inny.");
+                a.note = L"Solo un server è lento. Attendi o scegline un altro.";
                 break;
         }
         return a;
     }
 
    private:
-    // The app causing most of the traffic, or the two largest.
+    // Il programma che causa più traffico, o i due più pesanti.
     static std::wstring Heaviest(Snapshot const& s) {
         auto kbs = [&](int i) { return s.apps[i].rxKBs + s.apps[i].txKBs; };
         if (!s.hasUsage || s.appCount < 1 || kbs(0) < 200) return {};
         std::wstring r = s.apps[0].name;
-        if (!s.dominant && s.appCount > 1 && kbs(1) >= 200) r += std::wstring(T(L" and ", L" i ")) + s.apps[1].name;
+        if (!s.dominant && s.appCount > 1 && kbs(1) >= 200) r += std::wstring(L" e ") + s.apps[1].name;
         return r;
     }
 
@@ -332,7 +308,7 @@ class Advisor {
     std::wstring names_;
 };
 
-// Per-app traffic, written by Explorer and read by the measuring process.
+// Traffico per programma, scritto da Explorer e letto dal processo di misurazione.
 #define PD_USAGE_MAPPING L"Local\\PingDiagnostics_Usage"
 constexpr int kMaxUsage = 64;
 struct UsageEntry {
@@ -351,13 +327,13 @@ struct UsageBlock {
 };
 static_assert(sizeof(UsageEntry) == 544 && offsetof(UsageBlock, items) == 24);
 
-// App name from the file description, e.g. "Steam", or the file name if there is none.
+// Nome del programma dalla descrizione del file, es. "Steam", o il nome file se manca.
 static std::wstring FriendlyName(std::wstring const& path) {
-    if (path.empty()) return T(L"Windows services", L"Usługi Windows");
+    if (path.empty()) return L"Servizi di Windows";
     size_t slash = path.find_last_of(L"\\/");
     std::wstring file = slash == path.npos ? path : path.substr(slash + 1);
     if (!_wcsicmp(file.c_str(), L"svchost.exe") || !_wcsicmp(file.c_str(), L"System"))
-        return T(L"Windows services", L"Usługi Windows");
+        return L"Servizi di Windows";
     std::wstring name;
     DWORD zero, size = GetFileVersionInfoSizeW(path.c_str(), &zero);
     if (size) {
@@ -401,7 +377,7 @@ static std::wstring UserSid() {
     return result;
 }
 
-// The storage folder is shared by all users of the PC, so each user has a separate file.
+// La cartella di archiviazione è condivisa da tutti gli utenti del PC, quindi ogni utente ha un file separato.
 static std::wstring LogPath() {
     static const std::wstring path = [] {
         WCHAR dir[MAX_PATH]{};
@@ -428,7 +404,7 @@ static std::string ToUtf8(std::wstring const& w) {
     return s;
 }
 
-// Data lines of the log, without the header. False when the file can't be read.
+// Righe di dati del log, senza intestazione. False se il file non è leggibile.
 static bool ReadLogLines(std::vector<std::wstring>& lines) {
     lines.clear();
     HANDLE f = CreateFileW(LogPath().c_str(), GENERIC_READ,
@@ -471,7 +447,7 @@ static std::vector<std::wstring> SplitFields(std::wstring const& line) {
 }
 
 // ============================================================================
-// Measuring: runs in a separate windhawk.exe process
+// Misurazione: gira in un processo windhawk.exe separato
 // ============================================================================
 
 namespace engine {
@@ -499,7 +475,7 @@ struct Probe {
         return icmp != INVALID_HANDLE_VALUE && event;
     }
     void Close() {
-        // Closing the handle cancels a pending request.
+        // Chiudere l'handle annulla una richiesta in sospeso.
         if (icmp != INVALID_HANDLE_VALUE) IcmpCloseHandle(icmp);
         if (pending && event) WaitForSingleObject(event, 2000);
         if (event) CloseHandle(event);
@@ -518,7 +494,7 @@ struct Probe {
                                 sizeof(payload), &opt, reply, sizeof(reply), timeoutMs);
         pending = r != 0 || GetLastError() == ERROR_IO_PENDING;
     }
-    // Response time in ms, or kFail. `from` receives the address that replied.
+    // Tempo di risposta in ms, o kFail. `from` riceve l'indirizzo che ha risposto.
     int Receive(bool expectExpired, IPAddr* from = nullptr) {
         if (!pending) return kFail;
         WaitForSingleObject(event, INFINITE);
@@ -541,7 +517,7 @@ static int Median(std::vector<int> v) {
 
 struct Stats {
     int median = kFail;
-    int loss = 0;  // percent
+    int loss = 0;  // percentuale
     int jitter = 0;
     int count = 0;
     int trailingFails = 0;
@@ -595,11 +571,11 @@ static Verdict Classify(std::deque<Sample> const& w, bool online, bool routerAns
     if (!slow && !lossy) return {stOk, false};
     bool logWorthy = target.median > cfg.yellowMax || lossy;
 
-    // Slow or lost router replies only matter when they also show up at the end
-    // of the route. Otherwise the router just rarely answers pings.
+    // Risposte lente o perse del router contano solo se si vedono anche alla fine
+    // del percorso. Altrimenti il router risponde raramente ai ping.
     if (routerAnswers && (router.median > 20 || router.loss >= 20)) return {stRouter, true};
 
-    // Compare losses when packets are lost, and times when the ping is high.
+    // Confronta le perdite quando si perdono pacchetti, e i tempi quando il ping è alto.
     bool secondFine = second.count >= 5 && second.median != kFail &&
                       second.median <= cfg.greenMax && second.loss < 10;
     if (secondFine) return {stServer, logWorthy};
@@ -617,16 +593,11 @@ static std::wstring FormatDateTime(FILETIME utc) {
     return b;
 }
 
-// A date from the log or the clock, as shown in the window.
+// Una data dal log o dall'orologio, come mostrata nella finestra.
 static std::wstring DisplayDate(SYSTEMTIME const& t) {
     WCHAR d[64]{}, h[32]{};
-    if (g_polish) {
-        swprintf_s(d, L"%02d.%02d.%04d", t.wDay, t.wMonth, t.wYear);
-        swprintf_s(h, L"%02d:%02d", t.wHour, t.wMinute);
-    } else {
-        GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, DATE_SHORTDATE, &t, nullptr, d, ARRAYSIZE(d), nullptr);
-        GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, &t, nullptr, h, ARRAYSIZE(h));
-    }
+    GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, DATE_SHORTDATE, &t, nullptr, d, ARRAYSIZE(d), nullptr);
+    GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, &t, nullptr, h, ARRAYSIZE(h));
     return std::wstring(d) + L", " + h;
 }
 
@@ -655,14 +626,14 @@ static std::wstring FormatDuration(int sec) {
 
 static PCWSTR CauseName(int state) {
     switch (state) {
-        case stRouter: return T(L"Router problem", L"Problem z routerem");
-        case stNoRouter: return T(L"No connection to the router", L"Brak połączenia z routerem");
-        case stBusy: return T(L"Busy connection", L"Obciążone łącze");
-        case stIsp: return T(L"ISP problem", L"Problem u dostawcy");
-        case stNoInternet: return T(L"No internet", L"Brak internetu");
-        case stServer: return T(L"Slow target server", L"Wolny serwer docelowy");
+        case stRouter: return L"Problema con il router";
+        case stNoRouter: return L"Nessuna connessione al router";
+        case stBusy: return L"Connessione congestionata";
+        case stIsp: return L"Problema del provider";
+        case stNoInternet: return L"Nessun internet";
+        case stServer: return L"Server di destinazione lento";
     }
-    return T(L"Unknown cause", L"Przyczyna nieustalona");
+    return L"Causa sconosciuta";
 }
 
 class Journal {
@@ -691,8 +662,8 @@ class Journal {
             MoveFileExW(tmp.c_str(), LogPath().c_str(), MOVEFILE_REPLACE_EXISTING);
     }
 
-    // Called once per measurement.
-    // `app`: the app using the connection, or an empty string.
+    // Chiamata a ogni misurazione.
+    // `app`: il programma che usa la connessione, o stringa vuota.
     void Update(Verdict v, Sample const& s, int rxKBs, int txKBs, ULONGLONG nowMs,
                 std::wstring const& app = {}) {
         if (v.logWorthy) {
@@ -711,7 +682,7 @@ class Journal {
         Flush();
     }
 
-    // Closes the current entry, e.g. after sleep or when the mod is disabled.
+    // Chiude la voce in corso, es. dopo lo sospensione o con il mod disattivato.
     void Finish() {
         if (bad_ && lastBadMs_ - startMs_ >= kOpenAfterSec * 1000) {
             int cause = (int)(std::max_element(causes_, causes_ + stCount) - causes_);
@@ -741,7 +712,7 @@ class Journal {
     static ULONGLONG ToU64(FILETIME f) {
         return ((ULONGLONG)f.dwHighDateTime << 32) | f.dwLowDateTime;
     }
-    static std::wstring Num(int v, int n) { return n ? std::to_wstring(v) : T(L"none", L"brak"); }
+    static std::wstring Num(int v, int n) { return n ? std::to_wstring(v) : L"nessuno"; }
 
     void Reset(ULONGLONG nowMs) {
         startMs_ = nowMs;
@@ -763,7 +734,7 @@ class Journal {
         rxSum_ += rx;
         txSum_ += tx;
     }
-    // A file open in Excel is locked: the entry waits in memory.
+    // Un file aperto in Excel è bloccato: la voce resta in memoria.
     void Flush() {
         if (!pending_.empty() && Append(LogPath(), pending_)) pending_.clear();
     }
@@ -776,11 +747,8 @@ class Journal {
         std::string out;
         if (size.QuadPart == 0)
             out = "\xEF\xBB\xBF" +
-                  ToUtf8(T(L"Start;Duration;Cause;Highest ping (ms);Average ping (ms);"
-                           L"Packet loss (%);Router (ms);ISP (ms);Download (KB/s);Upload (KB/s)\r\n",
-                           L"Początek;Czas trwania;Przyczyna;Najwyższy ping (ms);Średni ping (ms);"
-                           L"Utracone pakiety (%);Router (ms);Dostawca (ms);Pobieranie (KB/s);"
-                           L"Wysyłanie (KB/s)\r\n"));
+                  ToUtf8(L"Inizio;Durata;Causa;Ping massimo (ms);Ping medio (ms);"
+                           L"Pacchetti persi (%);Router (ms);Provider (ms);Download (KB/s);Upload (KB/s)\r\n");
         out += ToUtf8(text);
         DWORD written = 0;
         BOOL ok = WriteFile(f, out.data(), (DWORD)out.size(), &written, nullptr);
@@ -798,15 +766,15 @@ class Journal {
     std::wstring pending_;
 };
 
-// Average usage per app over the last few seconds. An app that stops transferring
-// data stays on the list for another kKeepMs.
+// Uso medio per programma negli ultimi secondi. Un programma che smette di
+// trasferire dati resta in elenco per altri kKeepMs.
 class Usage {
    public:
     ~Usage() { Close(); }
 
     static constexpr ULONGLONG kKeepMs = 120000;
 
-    // rxKBs, txKBs: traffic of the whole network adapter in the last second.
+    // rxKBs, txKBs: traffico dell'intero adattatore di rete nell'ultimo secondo.
     void Fill(Snapshot& out, int rxKBs, int txKBs) {
         AddAdapter(rxKBs, txKBs);
         Poll();
@@ -843,8 +811,8 @@ class Usage {
         LimitToAdapter(list);
         int total = 0;
         for (auto& row : list) total += row.rx + row.tx;
-        // Noticeable traffic decides the order immediately. For light traffic the last
-        // minute counts, so that rows don't swap places every second.
+        // Il traffico evidente decide subito l'ordine. Per il traffico leggero conta
+        // l'ultimo minuto, così le righe non si scambiano ogni secondo.
         auto loud = [](Row const& r) { return r.rx + r.tx >= 50 ? r.rx + r.tx : 0; };
         std::sort(list.begin(), list.end(), [&](Row const& a, Row const& b) {
             return loud(a) != loud(b) ? loud(a) > loud(b) : a.recent > b.recent;
@@ -869,8 +837,8 @@ class Usage {
     struct Second { int periodMs; std::vector<Item> items; };
     struct Row { std::wstring path; int rx, tx; double recent; };
 
-    // The counters include local traffic, which never reaches the adapter. They don't
-    // cover Windows services, which then show up as the part nobody accounts for.
+    // I contatori includono il traffico locale, che non raggiunge mai l'adattatore. Non
+    // coprono i servizi Windows, che compaiono come la parte non attribuita.
     void LimitToAdapter(std::vector<Row>& list) {
         if (nic_.empty()) return;
         int maxRx = 0, maxTx = 0, all = 0, known = 0;
@@ -915,7 +883,7 @@ class Usage {
             ok = !(a & 1) && a == block_->seq;
         }
         if (!ok) return;
-        if (copy.tick && GetTickCount64() - copy.tick > 5000) {  // Explorer has exited
+        if (copy.tick && GetTickCount64() - copy.tick > 5000) {  // Explorer è uscito
             history_.clear();
             recent_.clear();
             return Close();
@@ -958,13 +926,13 @@ class Usage {
 };
 
 #ifdef _WIN64
-// Traffic of each process, counted by Windows itself. Available in recent versions of Windows 11,
-// without administrator rights, but only to 64-bit processes, so it runs in Explorer.
+// Traffico di ogni processo, contato da Windows stesso. Disponibile nelle versioni recenti di
+// Windows 11, senza diritti di amministratore, ma solo per processi a 64 bit: gira in Explorer.
 class Sampler {
    public:
     ~Sampler() { Close(); }
 
-    // False when this version of Windows doesn't provide the counters.
+    // False se questa versione di Windows non fornisce i contatori.
     bool Open() {
         query_ = (Query_t)GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "NtQueryInformationProcess");
         Counters c;
@@ -986,9 +954,9 @@ class Sampler {
             Process& p = it->second;
             p.alive = true;
             if (!added) continue;
-            // Protected processes can't be opened. They are remembered without a handle.
+            // I processi protetti non si possono aprire. Restano memorizzati senza handle.
             p.handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
-            // A process started since the last sample counts from zero.
+            // Un processo avviato dopo l'ultimo campione parte da zero.
             if (p.handle && !lastTick_) Read(p.handle, p.last);
         }
         std::map<std::wstring, Counters> byPath;
@@ -1009,7 +977,7 @@ class Sampler {
                 }
                 p.last = c;
             }
-            // The open handle keeps the PID from being reused, so close it soon.
+            // L'handle aperto impedisce al PID di essere riusato, quindi chiudilo presto.
             if (p.alive) {
                 p.alive = false;
                 ++it;
@@ -1075,7 +1043,7 @@ class Sampler {
 
 using PublishFn = void (*)(Snapshot const&);
 
-// The measuring loop. Ends when the `stop` event is set.
+// Il ciclo di misurazione. Finisce quando l'evento `stop` è impostato.
 static void Run(HANDLE stop, Config const& cfg, PublishFn publish) {
     Probe pr[4];
     bool opened = true;
@@ -1099,7 +1067,7 @@ static void Run(HANDLE stop, Config const& cfg, PublishFn publish) {
     journal.Prune(cfg.logDays);
     Usage usage;
 
-    IPAddr gateway = 0;  // 0 when the route has no next hop, e.g. in a VPN tunnel
+    IPAddr gateway = 0;  // 0 se il percorso non ha next hop, es. in un tunnel VPN
     bool online = false;
     NET_LUID luid{};
     int hopTtl = 0, hopSearch = 2, hopTries = 0;
@@ -1111,7 +1079,7 @@ static void Run(HANDLE stop, Config const& cfg, PublishFn publish) {
 
     for (unsigned cycle = 0;; cycle++) {
         ULONGLONG begin = GetTickCount64();
-        if (lastMs && begin - lastMs > 15000) {  // the PC was asleep
+        if (lastMs && begin - lastMs > 15000) {  // il PC era in sospensione
             journal.Finish();
             window.clear();
             traffic.clear();
@@ -1201,7 +1169,7 @@ static void Run(HANDLE stop, Config const& cfg, PublishFn publish) {
         usage.Fill(out, rxKBs, txKBs);
         journal.Update(v, s, rxKBs, txKBs, begin, out.dominant ? out.apps[0].name : L"");
 
-        // The headline changes only after the new state has lasted a few seconds.
+        // Il titolo cambia solo dopo che il nuovo stato è durato qualche secondo.
         if (v.state == candidate)
             candidateCount++;
         else
@@ -1234,31 +1202,31 @@ static void Run(HANDLE stop, Config const& cfg, PublishFn publish) {
 }  // namespace engine
 
 // ============================================================================
-// Wi-Fi networks: a separate thread, so that a slow adapter can't block the taskbar
+// Reti Wi-Fi: un thread separato, così un adattatore lento non blocca la barra delle applicazioni
 // ============================================================================
 
 namespace wifi {
 
 struct Net {
-    std::string ssid;  // raw bytes, a network name isn't necessarily valid UTF-8
+    std::string ssid;  // byte grezzi, il nome di una rete non è per forza UTF-8 valido
     std::wstring name, profile;
     int quality = 0;
     int auth = 1, cipher = 0;
     bool secured = false, connected = false;
 
-    // A network with one shared password (WPA, WPA2, WPA3), or without a password.
+    // Una rete con una password condivisa (WPA, WPA2, WPA3), o senza password.
     bool NeedsPassword() const { return auth == 4 || auth == 7 || auth == 9; }
     bool Supported() const { return !secured || NeedsPassword() || auth == 10; }
     PCWSTR Security() const {
         switch (auth) {
             case 3: case 4: return L"WPA";
-            case 6: return T(L"WPA2 Enterprise", L"WPA2 firmowe");
+            case 6: return L"WPA2 Enterprise";
             case 7: return L"WPA2";
-            case 8: case 11: return T(L"WPA3 Enterprise", L"WPA3 firmowe");
+            case 8: case 11: return L"WPA3 Enterprise";
             case 9: return L"WPA3";
-            case 10: return T(L"encrypted, no password", L"szyfrowanie bez hasła");
+            case 10: return L"crittografata, senza password";
         }
-        return secured ? L"WEP" : T(L"none", L"brak");
+        return secured ? L"WEP" : L"nessuno";
     }
 };
 
@@ -1268,7 +1236,7 @@ enum class Op { none, working, connected, failed };
 struct State {
     Status status = Status::loading;
     std::vector<Net> nets;
-    std::wstring wired;  // name of the connection used for internet when it isn't Wi-Fi
+    std::wstring wired;  // nome della connessione usata per internet quando non è Wi-Fi
     std::string opSsid;
     Op op = Op::none;
     std::wstring opText;
@@ -1309,7 +1277,7 @@ static bool PasswordOk(Net const& n, std::wstring const& p) {
     return (p.size() >= 8 && p.size() <= 63) || IsRawKey(p);
 }
 
-// A profile in the Windows format. Windows itself then encrypts the password.
+// Un profilo nel formato di Windows. Windows poi crittografa da sé la password.
 static std::wstring MakeProfile(Net const& n, std::wstring const& profile,
                                 std::wstring const& password) {
     std::wstring hex;
@@ -1334,7 +1302,7 @@ static std::wstring MakeProfile(Net const& n, std::wstring const& profile,
         auth + L"</authentication><encryption>" + enc +
         L"</encryption><useOneX>false</useOneX></authEncryption>";
     if (n.NeedsPassword()) {
-        x.reserve(x.size() + 1024);  // no password copies left behind by buffer growth
+        x.reserve(x.size() + 1024);  // nessuna copia della password lasciata dalla crescita del buffer
         auto key = XmlEscape(password);
         x += L"<sharedKey><keyType>";
         x += IsRawKey(password) && n.auth != 9 ? L"networkKey" : L"passPhrase";
@@ -1349,7 +1317,7 @@ static std::wstring MakeProfile(Net const& n, std::wstring const& profile,
 
 class Service {
    public:
-    // Called from the taskbar thread. These don't wait for the adapter.
+    // Chiamato dal thread della barra delle applicazioni. Non aspetta l'adattatore.
     void Activate(bool on) {
         AcquireSRWLockExclusive(&lock_);
         if (on && !active_) {
@@ -1371,7 +1339,7 @@ class Service {
         if (state_.op != Op::working) {
             state_.op = Op::working;
             state_.opSsid = n.ssid;
-            state_.opText = T(L"Connecting...", L"Łączenie...");
+            state_.opText = L"Connessione...";
             commands_.push_back({Command::connect, n, password});
         }
         ReleaseSRWLockExclusive(&lock_);
@@ -1441,12 +1409,12 @@ class Service {
             pause_ = 2000;
             Step();
         }
-        // The mod is being unloaded during an attempt: don't leave a wrong password behind.
+        // Il mod viene scaricato durante un tentativo: non lasciare in giro una password sbagliata.
         if (wlan_) CheckConnect();
         if (wlan_ && Connecting()) Fail(L"");
         Close();
     }
-    // Closing waits for a running notification, so lock_ must not be held.
+    // La chiusura attende una notifica in corso, quindi lock_ non va tenuto.
     void Close() {
         if (wlan_) WlanCloseHandle(wlan_, nullptr);
         wlan_ = nullptr;
@@ -1479,7 +1447,7 @@ class Service {
         bool ready = OpenAdapter();
         for (auto& c : todo) {
             if (!ready) {
-                if (c.kind == Command::connect) Finish(Op::failed, T(L"No Wi-Fi adapter", L"Brak karty Wi-Fi"));
+                if (c.kind == Command::connect) Finish(Op::failed, L"Nessun adattatore Wi-Fi");
             } else if (c.kind == Command::connect) {
                 StartConnect(c.net, c.password);
             } else if (c.kind == Command::disconnect) {
@@ -1509,7 +1477,7 @@ class Service {
         }
         WLAN_INTERFACE_INFO_LIST* list = nullptr;
         if (WlanEnumInterfaces(wlan_, nullptr, &list) != ERROR_SUCCESS || !list) {
-            Close();  // the Wi-Fi service may have restarted
+            Close();  // il servizio Wi-Fi potrebbe essere ripartito
             return false;
         }
         bool found = list->dwNumberOfItems > 0;
@@ -1559,7 +1527,7 @@ class Service {
         created_ = false;
         previous_.clear();
         if (profile.empty() || !password.empty()) {
-            if (!profile.empty()) {  // the old password is restored after a failed attempt
+            if (!profile.empty()) {  // la vecchia password viene ripristinata dopo un tentativo fallito
                 LPWSTR old = nullptr;
                 DWORD flags = 0;
                 if (WlanGetProfile(wlan_, &guid_, profile.c_str(), nullptr, &old, &flags, nullptr) ==
@@ -1569,12 +1537,12 @@ class Service {
                     WlanFreeMemory(old);
                 }
             }
-            // An existing profile keeps its name, which may differ from the network name.
+            // Un profilo esistente tiene il suo nome, che può differire dal nome della rete.
             if (profile.empty()) profile = n.name;
             auto xml = MakeProfile(n, profile, password);
             DWORD reason = 0;
             DWORD flags = previous_.empty() ? 0 : previousFlags_;
-            // A new profile must not replace one that belongs to another network.
+            // Un nuovo profilo non deve sostituirne uno di un'altra rete.
             BOOL overwrite = !n.profile.empty();
             DWORD e = WlanSetProfile(wlan_, &guid_, flags, xml.c_str(), nullptr, overwrite, nullptr, &reason);
             if (e == ERROR_ACCESS_DENIED && previous_.empty())
@@ -1583,7 +1551,7 @@ class Service {
             Wipe(xml);
             if (e != ERROR_SUCCESS) {
                 Wh_Log(L"Wi-Fi profile not saved: %u, %08X", e, reason);
-                return Finish(Op::failed, T(L"Windows rejected the settings of this network", L"Windows nie przyjął ustawień tej sieci"));
+                return Finish(Op::failed, L"Windows ha rifiutato le impostazioni di questa rete");
             }
             created_ = n.profile.empty();
         }
@@ -1605,7 +1573,7 @@ class Service {
         DWORD e = WlanConnect(wlan_, &guid_, &p, nullptr);
         if (e != ERROR_SUCCESS) {
             Wh_Log(L"WlanConnect: %u", e);
-            Fail(T(L"Couldn't connect", L"Nie udało się połączyć"));
+            Fail(L"Connessione non riuscita");
         }
     }
     bool Connecting() {
@@ -1625,13 +1593,13 @@ class Service {
             Wh_Log(L"Wi-Fi connection failed: %08X", reason);
             WCHAR text[256]{};
             if (!withPassword_) WlanReasonCodeToString(reason, ARRAYSIZE(text), text, nullptr);
-            return Fail(withPassword_ ? std::wstring(T(L"Couldn't connect. Check the password.", L"Nie udało się połączyć. Sprawdź hasło."))
+            return Fail(withPassword_ ? std::wstring(L"Connessione non riuscita. Controlla la password.")
                         : *text       ? std::wstring(text)
-                                      : std::wstring(T(L"Couldn't connect", L"Nie udało się połączyć")));
+                                      : std::wstring(L"Connessione non riuscita"));
         }
-        if (GetTickCount64() - opStart_ > 30000) Fail(T(L"The network didn't respond within 30 seconds", L"Sieć nie odpowiedziała w 30 sekund"));
+        if (GetTickCount64() - opStart_ > 30000) Fail(L"La rete non ha risposto entro 30 secondi");
     }
-    // A failed attempt doesn't leave a profile with a wrong password behind.
+    // Un tentativo fallito non lascia un profilo con una password sbagliata.
     void Fail(std::wstring const& text) {
         AcquireSRWLockShared(&lock_);
         auto profile = opProfile_;
@@ -1656,7 +1624,7 @@ class Service {
         if (e == ERROR_ACCESS_DENIED) return SetStatus(Status::denied);
         if (e != ERROR_SUCCESS || !list) {
             Wh_Log(L"Wi-Fi network list: error %u", e);
-            return;  // keep the previous list
+            return;  // mantieni l'elenco precedente
         }
         std::map<std::string, Net> found;
         for (DWORD i = 0; i < list->dwNumberOfItems; i++) {
@@ -1666,7 +1634,7 @@ class Service {
                              std::min<ULONG>(a.dot11Ssid.uSSIDLength, DOT11_SSID_MAX_LENGTH));
             Net& n = found[ssid];
             bool connected = a.dwFlags & WLAN_AVAILABLE_NETWORK_CONNECTED;
-            // Windows reports a saved network twice: with and without its profile.
+            // Windows riporta una rete salvata due volte: con e senza il suo profilo.
             if (n.ssid.empty() || connected || (n.profile.empty() && *a.strProfileName)) {
                 n.auth = (int)a.dot11DefaultAuthAlgorithm;
                 n.cipher = (int)a.dot11DefaultCipherAlgorithm;
@@ -1681,7 +1649,7 @@ class Service {
         WlanFreeMemory(list);
         std::vector<Net> nets;
         for (auto& [k, n] : found) nets.push_back(std::move(n));
-        // Four signal levels instead of percentages, so that rows don't jump around.
+        // Quattro livelli di segnale invece di percentuali, così le righe non saltano.
         std::stable_sort(nets.begin(), nets.end(), [](Net const& a, Net const& b) {
             if (a.connected != b.connected) return a.connected;
             return std::min(a.quality / 25, 3) > std::min(b.quality / 25, 3);
@@ -1716,7 +1684,7 @@ class Service {
     std::atomic<bool> quit_{false};
     std::atomic<ULONGLONG> lastScan_{0};
 
-    // Network thread only.
+    // Solo thread di rete.
     HANDLE wlan_ = nullptr;
     GUID guid_{};
     DWORD pause_ = 2000;
@@ -1729,7 +1697,7 @@ class Service {
 }  // namespace wifi
 
 // ============================================================================
-// Measuring process
+// Processo di misurazione
 // ============================================================================
 
 namespace tool {
@@ -1792,7 +1760,7 @@ void WhTool_ModUninit() {
 }
 
 // ============================================================================
-// Explorer: the button and the window
+// Explorer: il pulsante e la finestra
 // ============================================================================
 
 #undef GetCurrentTime
@@ -1822,9 +1790,9 @@ using winrt::Windows::Foundation::IInspectable;
 
 static std::atomic<bool> g_unloading{false};
 static HANDLE g_stopEvent, g_worker;
-static Config g_cfg;  // changed only on the taskbar thread
+static Config g_cfg;  // modificato solo sul thread della barra delle applicazioni
 
-// --- Access to the taskbar XAML tree (method from Taskbar Fluent Media Player, MIT) ---
+// --- Accesso all'albero XAML della barra delle applicazioni (metodo di Taskbar Fluent Media Player, MIT) ---
 
 using GetTaskbarHost_t = void*(WINAPI*)(void*, void*);
 using FrameHeight_t = int(WINAPI*)(void*);
@@ -1862,7 +1830,7 @@ static FrameworkElement TaskbarContent(HWND taskbar) {
         if (i > 20 || !Readable(p)) return nullptr;
         if (*p == g_siteVftable) break;
     }
-    // Offset of the XAML element in TaskbarHost, 0 when the code isn't recognized.
+    // Offset dell'elemento XAML in TaskbarHost, 0 se il codice non è riconosciuto.
     size_t offset = 0;
 #if defined(_M_X64)
     // 48:83EC 28 | sub rsp,28
@@ -1916,7 +1884,7 @@ static HWND FindTaskbar() {
     return found;
 }
 
-// Runs `proc` on the taskbar thread and waits for it.
+// Esegue `proc` sul thread della barra delle applicazioni e lo attende.
 static std::atomic<void (*)()> g_pendingProc{nullptr};
 
 static bool RunOnTaskbarThread(HWND hWnd, void (*proc)()) {
@@ -1963,7 +1931,7 @@ static FrameworkElement FindByName(DependencyObject const& parent, PCWSTR name, 
     return nullptr;
 }
 
-// --- Reading the state ---
+// --- Lettura dello stato ---
 
 static HANDLE g_mapping;
 static const SharedBlock* g_block;
@@ -1985,7 +1953,7 @@ static bool ReadSnapshot(Snapshot& out) {
     if (ok && out.tick && GetTickCount64() - out.tick < 6000 && out.state >= 0 &&
         out.state < stCount)
         return true;
-    // The measuring process exited or restarted: attach again.
+    // Il processo di misurazione è uscito o ripartito: ricollega.
     if (g_block) UnmapViewOfFile(g_block);
     if (g_mapping) CloseHandle(g_mapping);
     g_block = nullptr;
@@ -2027,7 +1995,7 @@ static PCWSTR kPresenterStyleXaml =
 
 #define PD_MUTED L"Foreground='{ThemeResource SystemControlForegroundBaseMediumBrush}' "
 #define PD_LINE L"Background='{ThemeResource SystemControlForegroundBaseLowBrush}' "
-// The transparent background and padding enlarge the hover area.
+// Lo sfondo trasparente e il padding ampliano l'area di hover.
 #define PD_STEP(col, name, glyph)                                                        \
     L"<Border Grid.Column='" col L"' x:Name='PingDiagHop" name L"' "                     \
     L"Background='Transparent' Padding='8' Margin='-8'>"                                 \
@@ -2084,19 +2052,19 @@ static PCWSTR kPanelXaml =
     L"</Grid>"
     L"<Border " PD_LINE L"Height='1' Margin='0,0,8,10'/>"
     L"<StackPanel x:Name='PingDiagAdvice' Margin='0,0,8,10'>"
-    PD_ASK(L"PingDiagRestart", L"Restart the router?")
-    PD_ASK(L"PingDiagClose", L"Close an app?")
+    PD_ASK(L"PingDiagRestart", L"Riavviare il router?")
+    PD_ASK(L"PingDiagClose", L"Chiudere un programma?")
     L"<TextBlock x:Name='PingDiagAdviceNote' FontSize='13' Margin='0,4,0,0' " PD_MUTED
     L"TextWrapping='Wrap'/></StackPanel>"
     L"<Border " PD_LINE L"Height='1' Margin='0,0,8,10'/>"
     L"<StackPanel x:Name='PingDiagUsage' Visibility='Collapsed' Margin='0,0,8,8'>"
-    L"<TextBlock FontSize='12' " PD_MUTED L"Margin='0,0,0,4' Text='Internet usage'/>"
+    L"<TextBlock FontSize='12' " PD_MUTED L"Margin='0,0,0,4' Text='Uso internet'/>"
     L"<StackPanel x:Name='PingDiagUsageList'/>"
     L"<TextBlock x:Name='PingDiagUsageEmpty' FontSize='14' Margin='0,4,0,6' TextWrapping='Wrap' "
-    L"Text='No traffic in the last 2 minutes'/></StackPanel>"
+    L"Text='Nessun traffico negli ultimi 2 minuti'/></StackPanel>"
     L"<Grid x:Name='PingDiagTotals' Margin='0,0,8,10'><Grid.ColumnDefinitions><ColumnDefinition/>"
     L"<ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>"
-    L"<TextBlock FontSize='14' LineHeight='26' Text='Download&#10;Upload&#10;Packet loss'/>"
+    L"<TextBlock FontSize='14' LineHeight='26' Text='Download&#10;Upload&#10;Pacchetti persi'/>"
     L"<TextBlock x:Name='PingDiagValues' Grid.Column='1' FontSize='14' LineHeight='26' "
     L"TextAlignment='Right' " PD_MUTED L"/></Grid>"
     L"</StackPanel>"
@@ -2105,21 +2073,21 @@ static PCWSTR kPanelXaml =
     L"<ScrollViewer MaxHeight='300' VerticalScrollBarVisibility='Auto' Padding='0,0,8,0'>"
     L"<StackPanel x:Name='PingDiagHistoryList' Spacing='12'/></ScrollViewer>"
     L"<Button x:Name='PingDiagOpenLog' HorizontalAlignment='Stretch' Margin='0,14,8,0' "
-    L"CornerRadius='4' Content='Open the log file'/></StackPanel>"
+    L"CornerRadius='4' Content='Apri il file di log'/></StackPanel>"
 
     L"<StackPanel x:Name='PingDiagPorts' Visibility='Collapsed' Margin='0,16,0,10'>"
-    L"<TextBox x:Name='PingDiagPortBox' PlaceholderText='Enter a port number' MaxLength='5' "
+    L"<TextBox x:Name='PingDiagPortBox' PlaceholderText='Inserisci un numero di porta' MaxLength='5' "
     L"InputScope='Number' Margin='0,0,8,10'/>"
     L"<ScrollViewer x:Name='PingDiagPortScroll' MaxHeight='260' VerticalScrollBarVisibility='Auto' "
     L"Padding='0,0,8,0'><StackPanel x:Name='PingDiagPortList'/></ScrollViewer>"
     L"<StackPanel x:Name='PingDiagPortDetail' Visibility='Collapsed' Margin='0,0,8,0'>"
     L"<Grid><Grid.ColumnDefinitions><ColumnDefinition Width='Auto'/><ColumnDefinition/>"
     L"</Grid.ColumnDefinitions>"
-    L"<TextBlock FontSize='14' LineHeight='26' Text='Process&#10;PID'/>"
+    L"<TextBlock FontSize='14' LineHeight='26' Text='Processo&#10;PID'/>"
     L"<TextBlock x:Name='PingDiagPortValues' Grid.Column='1' FontSize='14' LineHeight='26' "
     L"TextAlignment='Right' TextTrimming='CharacterEllipsis' " PD_MUTED L"/></Grid>"
     L"<Button x:Name='PingDiagKill' HorizontalAlignment='Stretch' Margin='0,10,0,0' "
-    L"CornerRadius='4' Content='End process'/></StackPanel></StackPanel>"
+    L"CornerRadius='4' Content='Termina processo'/></StackPanel></StackPanel>"
 
     L"<StackPanel x:Name='PingDiagWifi' Visibility='Collapsed' Margin='0,16,0,10'>"
     L"<TextBlock x:Name='PingDiagWifiEmpty' FontSize='14' Margin='0,4,8,6' TextWrapping='Wrap'/>"
@@ -2129,7 +2097,7 @@ static PCWSTR kPanelXaml =
     L"<ColumnDefinition/></Grid.ColumnDefinitions>"
     L"<Button x:Name='PingDiagWifiRadio' HorizontalAlignment='Stretch' CornerRadius='4'/>"
     L"<Button x:Name='PingDiagWifiSettings' Grid.Column='1' HorizontalAlignment='Stretch' "
-    L"CornerRadius='4' Content='Settings'/></Grid></StackPanel>"
+    L"CornerRadius='4' Content='Impostazioni'/></Grid></StackPanel>"
 
     L"<Border " PD_LINE L"Height='1' Margin='0,0,8,8'/>"
     L"<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width='Auto'/>"
@@ -2137,10 +2105,10 @@ static PCWSTR kPanelXaml =
     L"<ContentControl x:Name='PingDiagPingState' IsTabStop='False' VerticalAlignment='Center'>"
     L"<TextBlock x:Name='PingDiagPing' FontSize='18' FontWeight='Bold'/></ContentControl>"
     L"<StackPanel Grid.Column='1' Orientation='Horizontal'>"
-    PD_TOOL(L"PingDiagWifiButton", L"E701", L"Wi-Fi networks")
-    PD_TOOL(L"PingDiagHistoryButton", L"E81C", L"Problem history")
-    PD_TOOL(L"PingDiagPortsButton", L"E839", L"Ports in use")
-    PD_TOOL(L"PingDiagCopyButton", L"E8C8", L"Copy report")
+    PD_TOOL(L"PingDiagWifiButton", L"E701", L"Reti Wi-Fi")
+    PD_TOOL(L"PingDiagHistoryButton", L"E81C", L"Cronologia problemi")
+    PD_TOOL(L"PingDiagPortsButton", L"E839", L"Porte in uso")
+    PD_TOOL(L"PingDiagCopyButton", L"E8C8", L"Copia report")
     L"</StackPanel></Grid></StackPanel></Border>";
 
 static PCWSTR kRowXaml =
@@ -2152,7 +2120,7 @@ static PCWSTR kRowXaml =
     L"<TextBlock x:Name='Ping' Grid.Column='1' FontSize='14' FontWeight='Bold' "
     L"VerticalAlignment='Center'/></Grid>";
 
-// App row: used in the usage list and the port list.
+// Riga programma: usata nell'elenco di uso e in quello delle porte.
 #define PD_APPROW                                                                          \
     L"<Grid.ColumnDefinitions><ColumnDefinition Width='20'/><ColumnDefinition/>"           \
     L"<ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>"                           \
@@ -2170,46 +2138,17 @@ static PCWSTR kPortRowXaml =
     L"HorizontalAlignment='Stretch' HorizontalContentAlignment='Stretch'>"
     L"<Grid ColumnSpacing='12'>" PD_APPROW L"</Button>";
 
-// Expands below the selected network.
+// Si espande sotto la rete selezionata.
 static PCWSTR kWifiDetailXaml =
     L"<StackPanel " PD_NS L"x:Name='PingDiagWifiDetail' Margin='32,2,0,10' Spacing='8'>"
     L"<TextBlock x:Name='PingDiagWifiInfo' FontSize='13' " PD_MUTED L"TextWrapping='Wrap'/>"
-    L"<PasswordBox x:Name='PingDiagWifiPassword' PlaceholderText='Network password' MaxLength='64'/>"
+    L"<PasswordBox x:Name='PingDiagWifiPassword' PlaceholderText='Password della rete' MaxLength='64'/>"
     L"<Button x:Name='PingDiagWifiConnect' HorizontalAlignment='Stretch' CornerRadius='4'/>"
     L"</StackPanel>";
 
-// Polish versions of the texts above.
-static const struct {
-    PCWSTR english, polish;
-} kXamlPolish[] = {
-    {L"'Download&#10;Upload&#10;Packet loss'", L"'Pobieranie&#10;Wysyłanie&#10;Utracone pakiety'"},
-    {L"'No traffic in the last 2 minutes'", L"'Brak ruchu w ostatnich 2 minutach'"},
-    {L"'Open the log file'", L"'Otwórz plik dziennika'"},
-    {L"'Restart the router?'", L"'Zrestartować router?'"},
-    {L"'Problem history'", L"'Historia problemów'"},
-    {L"'Enter a port number'", L"'Wpisz numer portu'"},
-    {L"'Close an app?'", L"'Zamknąć program?'"},
-    {L"'Internet usage'", L"'Użycie internetu'"},
-    {L"'Process&#10;PID'", L"'Proces&#10;PID'"},
-    {L"'End process'", L"'Zakończ proces'"},
-    {L"'Copy report'", L"'Kopiuj raport'"},
-    {L"'Ports in use'", L"'Zajęte porty'"},
-    {L"'Wi-Fi networks'", L"'Sieci Wi-Fi'"},
-    {L"'Network password'", L"'Hasło sieci'"},
-    {L"'Settings'", L"'Ustawienia'"},
-};
-
 template <typename T>
 static T LoadXaml(PCWSTR source) {
-    std::wstring xaml = source;
-    for (auto& t : kXamlPolish) {
-        size_t len = wcslen(t.english);
-        for (size_t pos = 0; g_polish && (pos = xaml.find(t.english, pos)) != xaml.npos;) {
-            xaml.replace(pos, len, t.polish);
-            pos += wcslen(t.polish);
-        }
-    }
-    return Markup::XamlReader::Load(xaml).as<T>();
+    return Markup::XamlReader::Load(source).as<T>();
 }
 
 enum class Level { neutral, ok, warn, bad };
@@ -2235,7 +2174,7 @@ struct AppRow {
     std::wstring path;
 };
 
-// All objects live and die on the taskbar thread.
+// Tutti gli oggetti nascono e muoiono sul thread della barra delle applicazioni.
 struct View {
     Grid rootGrid{nullptr};
     FrameworkElement repeater{nullptr}, tray{nullptr};
@@ -2254,14 +2193,14 @@ struct View {
     bool killArmed = false;
     bool haveSnap = false;
     wifi::State net;
-    std::string wifiSelected;            // the network whose details are open
-    std::string wifiPicked;              // the network clicked since the last refresh
-    std::vector<std::string> wifiOrder;  // row order on screen
+    std::string wifiSelected;            // la rete i cui dettagli sono aperti
+    std::string wifiPicked;              // la rete cliccata dall'ultimo refresh
+    std::vector<std::string> wifiOrder;  // ordine delle righe sullo schermo
     std::vector<Button> wifiRows;
     std::vector<Button::Click_revoker> wifiClicks;
     FrameworkElement wifiDetail{nullptr};
     DispatcherTimer wifiTimer{nullptr};
-    ULONGLONG wifiHold = 0;  // the password hint stays until then
+    ULONGLONG wifiHold = 0;  // il suggerimento password resta fino ad allora
     bool wifiOn = false;
     Button::Click_revoker wifiClick, wifiConnect, wifiRadio, wifiSettings;
     DispatcherTimer::Tick_revoker wifiTick;
@@ -2270,13 +2209,14 @@ struct View {
     Advisor advisor;
     Advice advice;
     TextBlock hopTips[4]{nullptr, nullptr, nullptr, nullptr};
-    int brushKey = -1;  // level and theme of the last color set
+    int brushKey = -1;  // livello e tema dell'ultimo colore impostato
 
-    FrameworkElement anchor{nullptr};  // the element after which space was made
+    FrameworkElement anchor{nullptr};  // l'elemento dopo cui è stato fatto spazio
     Thickness anchorMargin{};
     bool anchorHadMargin = false;
     TranslateTransform shift;
-    double gap = 0;
+    int gapPasses = 0;
+    ULONGLONG gapSince = 0;
 
     Button::Click_revoker click, portsClick, killClick, historyClick, copyClick, logClick;
     Grid::LayoutUpdated_revoker layout;
@@ -2304,7 +2244,8 @@ static void ReleaseGap(View& v) {
         }
     }
     v.anchor = nullptr;
-    v.gap = 0;
+    v.gapPasses = 0;
+    v.gapSince = 0;
 }
 
 static FrameworkElement FindStartAnchor(View& v) {
@@ -2323,10 +2264,21 @@ static FrameworkElement FindStartAnchor(View& v) {
     return search ? search : start;
 }
 
-// Picks the element that the button follows and makes space after it. Once a second.
+static bool LayoutOffsetWithin(FrameworkElement const& el, FrameworkElement const& top,
+                               double& x, double& y);
+
+static double XOf(FrameworkElement const& el, FrameworkElement const& top) {
+    double x = 0, y = 0;
+    if (LayoutOffsetWithin(el, top, x, y)) return x;
+    return el.TransformToVisual(top).TransformPoint({0, 0}).X;
+}
+
+// Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
+// In start mode lo spazio si apre col margine destro dell'anchor; in tray mode col margine
+// destro del repeater, così la lista app finisce prima e il tray non si muove (stessa
+// tecnica di taskbar-margin).
 static void UpdateAnchor(View& v) {
-    if (!g_cfg.atStart) return;
-    auto anchor = FindStartAnchor(v);
+    auto anchor = g_cfg.atStart ? FindStartAnchor(v) : v.repeater;
     if (!anchor) return;
     if (anchor != v.anchor) {
         ReleaseGap(v);
@@ -2334,28 +2286,98 @@ static void UpdateAnchor(View& v) {
         v.anchorMargin = anchor.Margin();
         v.anchorHadMargin = anchor.ReadLocalValue(FrameworkElement::MarginProperty()) !=
                             DependencyProperty::UnsetValue();
+        v.gapPasses = 0;
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
-              Automation::AutomationProperties::GetAutomationId(anchor).c_str());
+               Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
-    double gap = v.button.Width() + 4;
-    if (std::abs(gap - v.gap) > 0.5) {
-        Thickness m = v.anchorMargin;
-        m.Right += gap;
+    // Spazio riservato: il pulsante più un gap su ciascun lato.
+    double gap = v.button.Width() + g_cfg.gapLeft + g_cfg.gap;
+    if (!g_cfg.atStart) {
+        // Il repeater non arriva al tray: lo spazio libero va calibrato, altrimenti resta
+        // un buco fra ultima app e pulsante. La fine delle app è (costante - margine destro),
+        // quindi il margine giusto si ricava in un colpo: margine = P - want, con P misurato.
+        if (!v.tray) return;
+        double tx = XOf(v.tray, v.rootGrid);
+        double appEnd = 0;
+        int n = VisualTreeHelper::GetChildrenCount(v.repeater);
+        for (int i = 0; i < n; i++) {
+            auto c = VisualTreeHelper::GetChild(v.repeater, i).try_as<FrameworkElement>();
+            if (!c || c.ActualWidth() < 1) continue;
+            bool isTray = false;
+            for (DependencyObject p = c; p && !isTray; p = VisualTreeHelper::GetParent(p))
+                isTray = p == v.tray;
+            if (isTray) continue;
+            appEnd = std::max(appEnd, XOf(c, v.rootGrid) + c.ActualWidth());
+        }
+        if (appEnd < 1) return;
+        double cur = anchor.Margin().Right;
+        double P = appEnd + cur;  // fine del repeater senza margine
+        double want = tx - v.button.Width() - g_cfg.gap - g_cfg.gapLeft;
+        want = std::max(want, 0.0);
+        double mRight = std::max(0.0, P - want);
+        if (std::abs(mRight - cur) > 0.5) {
+            if (v.gapPasses >= 40) {
+                if (GetTickCount64() - v.gapSince > 1000)
+                    v.gapPasses = 0;
+                else
+                    return;
+            }
+            Thickness m2 = anchor.Margin();
+            m2.Right = mRight;
+            if (v.gapPasses == 0) v.gapSince = GetTickCount64();
+            anchor.Margin(m2);
+            v.gapPasses++;
+            Wh_Log(L"Gap: cur=%.1f appEnd=%.1f P=%.1f want=%.1f right=%.1f", cur, appEnd, P,
+                   want, mRight);
+        }
+        return;
+    }
+    if (v.gapPasses >= 40) {
+        if (GetTickCount64() - v.gapSince > 1000)
+            v.gapPasses = 0;
+        else
+            return;
+    }
+    Thickness m = v.anchorMargin;
+    m.Right += gap;
+    // Riassegnare solo se il margine reale è diverso: la barra può riscriverlo.
+    Thickness cur = anchor.Margin();
+    if (std::abs(cur.Right - m.Right) > 0.5 || std::abs(cur.Left - m.Left) > 0.5) {
+        if (v.gapPasses == 0) v.gapSince = GetTickCount64();
         anchor.Margin(m);
-        v.gap = gap;
+        v.gapPasses++;
     }
 }
 
-// Moves the button into place. The transform doesn't trigger a taskbar layout pass.
+// Posizione dell'elemento dentro il contenitore dalla sola geometria di layout:
+// ActualOffset non legge le animazioni di scorrimento della barra, TransformToVisual sì.
+static bool LayoutOffsetWithin(FrameworkElement const& el, FrameworkElement const& top,
+                               double& x, double& y) {
+    x = y = 0;
+    try {
+        for (DependencyObject cur = el; cur; cur = VisualTreeHelper::GetParent(cur)) {
+            if (cur == top) return true;
+            if (auto u = cur.try_as<UIElement>()) {
+                auto o = u.ActualOffset();
+                x += o.x;
+                y += o.y;
+            }
+        }
+    } catch (...) {
+    }
+    return false;
+}
+
+// Sposta il pulsante in posizione. La trasformazione non fa ripartire il layout della barra.
 static void Place(View& v) {
     double x;
     if (g_cfg.atStart) {
         if (!v.anchor) return;
-        x = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X +
-            v.anchor.ActualWidth() + 2;
+        x = XOf(v.anchor, v.rootGrid) + v.anchor.ActualWidth() + g_cfg.gapLeft;
     } else {
         if (!v.tray) return;
-        x = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X - v.button.Width() - 4;
+        // Adiacente al tray: il pulsante finisce esattamente dove inizia il tray.
+        x = XOf(v.tray, v.rootGrid) - v.button.Width() - g_cfg.gap;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
 }
@@ -2366,14 +2388,14 @@ static std::wstring Speed(int kbs) {
         swprintf_s(b, L"%d KB/s", kbs);
     } else {
         int tenths = (int)(kbs * 10LL / 1024);
-        swprintf_s(b, T(L"%d.%d MB/s", L"%d,%d MB/s"), tenths / 10, tenths % 10);
+        swprintf_s(b, L"%d,%d MB/s", tenths / 10, tenths % 10);
     }
     return b;
 }
 
 static std::wstring PingText(View& v) {
     if (!v.haveSnap || v.snap.state == stMeasuring) return L"...";
-    return v.snap.ping < 0 ? T(L"none", L"brak") : std::to_wstring(v.snap.ping) + L" ms";
+    return v.snap.ping < 0 ? L"nessuno" : std::to_wstring(v.snap.ping) + L" ms";
 }
 
 static Level StateLevel(int state) {
@@ -2386,7 +2408,7 @@ static Level StateLevel(int state) {
     return Level::warn;
 }
 
-// App icon from the exe file. Empty when there is no icon or the file can't be read.
+// Icona del programma dal file exe. Vuota se non c'è icona o il file non è leggibile.
 static ImageSource AppIcon(View& v, std::wstring const& path) {
     auto it = v.icons.find(path);
     if (it != v.icons.end()) return it->second;
@@ -2470,41 +2492,41 @@ static void UpdateUsage(View& v) {
         if (i >= count) continue;
         AppUse const& a = v.snap.apps[i];
         if (row.path != a.path || !i) {
-            ToolTipService::SetToolTip(row.root, winrt::box_value(T(L"Download ", L"Pobieranie ") + Speed(a.rxKBs) +
-                                                                  T(L", upload ", L", wysyłanie ") + Speed(a.txKBs)));
+            ToolTipService::SetToolTip(row.root, winrt::box_value(L"Download " + Speed(a.rxKBs) +
+                                                                  L", upload " + Speed(a.txKBs)));
         }
         row.path = a.path;
         SetAppRow(v, row.root, a.path, a.name, Speed(a.rxKBs + a.txKBs));
     }
 }
 
-// Tooltips of the PC, router, ISP and internet icons. The text updates while they are open.
+// Tooltip delle icone PC, router, provider e internet. Il testo si aggiorna mentre sono aperti.
 static void UpdateHops(View& v) {
     static PCWSTR const hops[] = {L"PingDiagHopLaptop", L"PingDiagHopRouter", L"PingDiagHopIsp",
                                   L"PingDiagHopInternet"};
     Snapshot const& s = v.snap;
     bool ready = v.haveSnap && s.state != stMeasuring;
     auto answer = [](int ms) {
-        return ms < 1 ? std::wstring(T(L"under 1 ms", L"poniżej 1 ms")) : std::to_wstring(ms) + L" ms";
+        return ms < 1 ? std::wstring(L"meno di 1 ms") : std::to_wstring(ms) + L" ms";
     };
-    // Some devices ignore pings on purpose, although they pass traffic.
+    // Alcuni dispositivi ignorano i ping di proposito, anche se instradano il traffico.
     auto silent = [&](bool works) {
-        return works ? T(L"Doesn't answer pings, but passes traffic", L"Nie odpowiada na ping, ale przepuszcza ruch") : T(L"Not responding", L"Nie odpowiada");
+        return works ? L"Non risponde al ping, ma instrada il traffico" : L"Non risponde";
     };
-    std::wstring text[4] = {T(L"This PC", L"Ten laptop"), L"Router", T(L"Internet provider", L"Dostawca internetu"), L"Internet"};
+    std::wstring text[4] = {L"Questo PC", L"Router", L"Provider internet", L"Internet"};
     if (!ready) {
-        for (auto& t : text) t += T(L"\nMeasuring", L"\nTrwa pomiar");
+        for (auto& t : text) t += L"\nMisurazione";
     } else {
-        text[0] += T(L"\nDownload: ", L"\nPobieranie: ") + Speed(s.rxKBs) + T(L"\nUpload: ", L"\nWysyłanie: ") + Speed(s.txKBs);
+        text[0] += L"\nDownload: " + Speed(s.rxKBs) + L"\nUpload: " + Speed(s.txKBs);
         text[1] += L"\n";
-        text[1] += s.router >= 0 ? T(L"Response time: ", L"Odpowiada w: ") + answer(s.router) : silent(s.ping >= 0);
+        text[1] += s.router >= 0 ? L"Tempo di risposta: " + answer(s.router) : silent(s.ping >= 0);
         text[2] += L"\n";
-        text[2] += s.isp >= 0 ? T(L"Response time: ", L"Odpowiada w: ") + answer(s.isp) : silent(s.ping >= 0);
-        text[3] += T(L"\nMeasured server: ", L"\nSerwer pomiarowy: ") + g_cfg.target + L"\n";
-        text[3] += s.ping >= 0 ? T(L"Response time: ", L"Odpowiada w: ") + answer(s.ping) + T(L"\nJitter: ", L"\nWahania: ") +
+        text[2] += s.isp >= 0 ? L"Tempo di risposta: " + answer(s.isp) : silent(s.ping >= 0);
+        text[3] += L"\nServer misurato: " + g_cfg.target + L"\n";
+        text[3] += s.ping >= 0 ? L"Tempo di risposta: " + answer(s.ping) + L"\nJitter: " +
                                      std::to_wstring(s.jitter) + L" ms"
-                               : std::wstring(T(L"Not responding", L"Nie odpowiada"));
-        text[3] += T(L"\nPacket loss: ", L"\nUtracone pakiety: ") + std::to_wstring(s.loss) + L"%";
+                               : std::wstring(L"Non risponde");
+        text[3] += L"\nPacchetti persi: " + std::to_wstring(s.loss) + L"%";
     }
     for (int i = 0; i < 4; i++) {
         auto hop = v.Get<FrameworkElement>(hops[i]);
@@ -2543,17 +2565,17 @@ static void UpdatePanel(View& v) {
     StateText t = GetStateText(state);
     if (v.page == Page::now) {
         if (!v.haveSnap) {
-            SetHeader(v, T(L"No data", L"Brak danych"), T(L"The measuring process isn't running yet", L"Proces pomiarowy jeszcze nie działa"), L"\xE774",
+            SetHeader(v, L"Nessun dato", L"Il processo di misurazione non è ancora attivo", L"\xE774",
                       Level::neutral);
         } else if (state == stBusy && v.snap.dominant && v.snap.appCount > 0) {
             AppUse const& a = v.snap.apps[0];
-            SetHeader(v, std::wstring(a.name) + T(L" is using the connection", L" obciąża łącze"),
-                      a.rxKBs >= a.txKBs ? T(L"Its downloads raise the ping", L"Pobieranie zwiększa ping") : T(L"Its uploads raise the ping", L"Wysyłanie zwiększa ping"),
+            SetHeader(v, std::wstring(a.name) + L" sta occupando la connessione",
+                      a.rxKBs >= a.txKBs ? L"I suoi download aumentano il ping" : L"I suoi upload aumentano il ping",
                       t.glyph, Level::warn, a.path);
         } else {
             SetHeader(v, t.title, t.subtitle, t.glyph, StateLevel(state));
         }
-        // The first ISP hop is already slow: mark the earlier segment.
+        // Il primo nodo del provider è già lento: segna il tratto precedente.
         if (v.haveSnap && state == stIsp && v.snap.isp > g_cfg.greenMax) t.badSegment = 2;
         PCWSTR alerts[] = {L"PingDiagAlert1", L"PingDiagAlert2", L"PingDiagAlert3"};
         for (int i = 0; i < 3; i++) {
@@ -2571,7 +2593,7 @@ static void UpdatePanel(View& v) {
         UpdateUsage(v);
     }
     v.Get<TextBlock>(L"PingDiagPing").Text(v.haveSnap && v.snap.state != stMeasuring && v.snap.ping < 0
-                                             ? std::wstring(T(L"No response", L"Brak odpowiedzi"))
+                                             ? std::wstring(L"Nessuna risposta")
                                              : L"Ping " + PingText(v));
     v.Get<ContentControl>(L"PingDiagPingState")
         .Foreground(LevelBrush(state == stMeasuring ? Level::neutral : PingLevel(v.snap.ping), light));
@@ -2612,28 +2634,28 @@ static void FillHistory(View& v) {
         row.FindName(L"Cause").as<TextBlock>().Text(f[2]);
         SYSTEMTIME when;
         row.FindName(L"When").as<TextBlock>().Text(
-            (engine::ParseLogDate(f[0], when) ? engine::DisplayDate(when) : f[0]) + T(L", duration: ", L", czas: ") + f[1]);
+            (engine::ParseLogDate(f[0], when) ? engine::DisplayDate(when) : f[0]) + L", durata: " + f[1]);
         auto ping = row.FindName(L"Ping").as<TextBlock>();
         int ms = !f[3].empty() && iswdigit(f[3][0]) ? _wtoi(f[3].c_str()) : -1;
-        ping.Text(ms < 0 ? T(L"none", L"brak") : f[3] + L" ms");
+        ping.Text(ms < 0 ? L"nessuno" : f[3] + L" ms");
         ping.Foreground(LevelBrush(PingLevel(ms), light));
         list.Children().Append(row);
         shown++;
     }
-    SetHeader(v, T(L"Problem history", L"Historia problemów"),
-              shown ? T(L"Recorded problems: ", L"Zapisane problemy: ") + std::to_wstring(lines.size())
-                    : std::wstring(T(L"No problems recorded yet", L"Nie zapisano jeszcze żadnego problemu")),
+    SetHeader(v, L"Cronologia problemi",
+              shown ? L"Problemi registrati: " + std::to_wstring(lines.size())
+                    : std::wstring(L"Nessun problema registrato"),
               L"\xE81C", Level::neutral);
     v.Get<Button>(L"PingDiagOpenLog")
         .Visibility(shown ? Visibility::Visible : Visibility::Collapsed);
 }
 
-// --- Ports ---
+// --- Porte ---
 
 struct PortUse {
     int port;
     DWORD pid;
-    int kind;  // 0 TCP listener, 1 UDP, 2 active TCP connection
+    int kind;  // 0 listener TCP, 1 UDP, 2 connessione TCP attiva
 };
 
 template <typename Table, typename Fn>
@@ -2691,7 +2713,7 @@ static std::vector<PortUse> ScanPorts() {
 }
 
 struct ProcessInfo {
-    std::wstring path;  // empty for inaccessible system processes
+    std::wstring path;  // vuoto per processi di sistema inaccessibili
     std::wstring file;
     FILETIME created{};
     bool system = true;
@@ -2722,7 +2744,7 @@ static ProcessInfo InspectProcess(DWORD pid) {
     return r;
 }
 
-// Windows (mostly Hyper-V) reserves port ranges without any process.
+// Windows (soprattutto Hyper-V) riserva intervalli di porte senza alcun processo.
 static bool IsReserved(int port) {
     WSADATA d;
     if (WSAStartup(MAKEWORD(2, 2), &d)) return false;
@@ -2745,7 +2767,7 @@ static void ShowPortList(View& v) {
     v.killPid = 0;
     v.Get<FrameworkElement>(L"PingDiagPortScroll").Visibility(Visibility::Visible);
     v.Get<FrameworkElement>(L"PingDiagPortDetail").Visibility(Visibility::Collapsed);
-    SetHeader(v, T(L"Ports in use", L"Zajęte porty"), T(L"TCP ports, without Windows processes", L"Porty TCP bez procesów Windows"), L"\xE839", Level::neutral);
+    SetHeader(v, L"Porte in uso", L"Porte TCP, senza processi Windows", L"\xE839", Level::neutral);
 
     std::map<std::wstring, std::vector<int>> byApp;
     std::map<DWORD, ProcessInfo> seen;
@@ -2766,7 +2788,7 @@ static void ShowPortList(View& v) {
             all += (i ? L", " : L"") + std::to_wstring(ports[i]);
             if (i < 2) text = all;
         }
-        if (ports.size() > 2) text += T(L" and ", L" i ") + std::to_wstring(ports.size() - 2);
+        if (ports.size() > 2) text += L" e " + std::to_wstring(ports.size() - 2);
         auto row = LoadXaml<Button>(kPortRowXaml);
         SetAppRow(v, row, path, FriendlyName(path), text);
         ToolTipService::SetToolTip(row, winrt::box_value(all));
@@ -2791,7 +2813,7 @@ static void ShowPortDetail(View& v, int port) {
     detail.Visibility(Visibility::Collapsed);
     auto title = L"Port " + std::to_wstring(port);
     if (port < 1 || port > 65535) {
-        SetHeader(v, T(L"Invalid port", L"Nieprawidłowy port"), T(L"Enter a number from 1 to 65535", L"Wpisz liczbę od 1 do 65535"), L"\xE839", Level::neutral);
+        SetHeader(v, L"Porta non valida", L"Inserisci un numero da 1 a 65535", L"\xE839", Level::neutral);
         return;
     }
     PortUse best{0, 0, 9};
@@ -2799,22 +2821,22 @@ static void ShowPortDetail(View& v, int port) {
         if (u.port == port && u.kind < best.kind) best = u;
     if (best.kind == 9) {
         if (IsReserved(port))
-            SetHeader(v, title + T(L" is reserved", L" jest zarezerwowany"), T(L"Blocked by Windows, not by an app", L"Blokuje go Windows, nie żaden program"),
+            SetHeader(v, title + L" è riservata", L"Bloccata da Windows, non da un programma",
                       L"\xE72E", Level::warn);
         else
-            SetHeader(v, title + T(L" is free", L" jest wolny"), T(L"No app is using it", L"Nie używa go żaden program"), L"\xE73E", Level::ok);
+            SetHeader(v, title + L" è libera", L"Nessun programma la usa", L"\xE73E", Level::ok);
         return;
     }
     ProcessInfo p = InspectProcess(best.pid);
-    std::wstring name = p.path.empty() ? (p.file.empty() ? std::wstring(T(L"a system process", L"proces systemowy")) : p.file)
+    std::wstring name = p.path.empty() ? (p.file.empty() ? std::wstring(L"un processo di sistema") : p.file)
                                        : FriendlyName(p.path);
-    PCWSTR how[] = {L" (TCP)", L" (UDP)", T(L" (active connection)", L" (trwające połączenie)")};
-    SetHeader(v, title + T(L" is in use", L" jest zajęty"), T(L"Used by ", L"Używa go ") + name + how[best.kind], L"\xE839",
+    PCWSTR how[] = {L" (TCP)", L" (UDP)", L" (connessione attiva)"};
+    SetHeader(v, title + L" è in uso", L"Usata da " + name + how[best.kind], L"\xE839",
               Level::neutral, p.path);
     v.Get<TextBlock>(L"PingDiagPortValues")
         .Text((p.file.empty() ? std::wstring(L"System") : p.file) + L"\n" + std::to_wstring(best.pid));
     auto kill = v.Get<Button>(L"PingDiagKill");
-    kill.Content(winrt::box_value(T(L"End process", L"Zakończ proces")));
+    kill.Content(winrt::box_value(L"Termina processo"));
     kill.Visibility(p.system ? Visibility::Collapsed : Visibility::Visible);
     if (!p.system) {
         v.killPid = best.pid;
@@ -2833,20 +2855,20 @@ static void UpdatePorts(View& v) {
         ShowPortDetail(v, _wtoi(text.c_str()));
 }
 
-// The first click asks for confirmation, the second one ends the process.
+// Il primo clic chiede conferma, il secondo termina il processo.
 static void KillClicked(View& v) {
     auto button = v.Get<Button>(L"PingDiagKill");
     if (!v.killPid) return;
     if (!v.killArmed) {
         v.killArmed = true;
-        button.Content(winrt::box_value(T(L"Click again to end it", L"Kliknij ponownie, aby zakończyć")));
+        button.Content(winrt::box_value(L"Clicca di nuovo per terminare"));
         return;
     }
     v.killArmed = false;
     bool done = false;
     if (HANDLE p = OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
                                FALSE, v.killPid)) {
-        // The PID may have been reused in the meantime.
+        // Nel frattempo il PID può essere stato riusato.
         FILETIME created{}, x;
         GetProcessTimes(p, &created, &x, &x, &x);
         if (!CompareFileTime(&created, &v.killCreated) && TerminateProcess(p, 1))
@@ -2856,15 +2878,15 @@ static void KillClicked(View& v) {
     if (done)
         UpdatePorts(v);
     else
-        button.Content(winrt::box_value(T(L"Couldn't end the process", L"Nie udało się zakończyć procesu")));
+        button.Content(winrt::box_value(L"Impossibile terminare il processo"));
 }
 
-// --- Wi-Fi networks ---
+// --- Reti Wi-Fi ---
 
 static wifi::Service g_wifi;
 
 static PCWSTR SignalGlyph(int quality) {
-    return quality >= 75 ? L"\xE701" : quality >= 50 ? L"\xE874" : L"\xE873";  // the weaker glyph is a barely visible dot
+    return quality >= 75 ? L"\xE701" : quality >= 50 ? L"\xE874" : L"\xE873";  // il glyph più debole è un puntino quasi invisibile
 }
 
 static void OpenWithShell(View& v, PCWSTR target) {
@@ -2894,16 +2916,16 @@ static void UpdateWifiDetail(View& v) {
     bool working = v.net.op == wifi::Op::working;
     bool failed = mine && v.net.op == wifi::Op::failed;
     bool foreign = !n->connected && n->profile.empty() && !n->Supported();
-    std::wstring text = std::wstring(T(L"Security: ", L"Zabezpieczenia: ")) + n->Security() + T(L", signal: ", L", zasięg: ") +
+    std::wstring text = std::wstring(L"Sicurezza: ") + n->Security() + L", segnale: " +
                         std::to_wstring(n->quality) + L"%";
-    if (foreign) text = T(L"Sign in to this network in Windows Settings", L"Do tej sieci zalogujesz się w Ustawieniach Windows");
+    if (foreign) text = L"Accedi a questa rete nelle Impostazioni di Windows";
     if (!n->connected && mine && (working || failed)) text = v.net.opText;
     v.wifiDetail.FindName(L"PingDiagWifiInfo").as<TextBlock>().Text(text);
     bool ask = !n->connected && n->NeedsPassword() && (n->profile.empty() || failed) && !(mine && working);
     WifiPassword(v).Visibility(ask ? Visibility::Visible : Visibility::Collapsed);
     auto button = v.wifiDetail.FindName(L"PingDiagWifiConnect").as<Button>();
     button.IsEnabled(!working);
-    SetButtonText(button, n->connected ? T(L"Disconnect", L"Rozłącz") : foreign ? T(L"Open Settings", L"Otwórz Ustawienia") : T(L"Connect", L"Połącz"));
+    SetButtonText(button, n->connected ? L"Disconnetti" : foreign ? L"Apri Impostazioni" : L"Connetti");
 }
 
 static void WifiConnectClicked(View& v) {
@@ -2914,12 +2936,12 @@ static void WifiConnectClicked(View& v) {
     auto box = WifiPassword(v);
     std::wstring password;
     if (box.Visibility() == Visibility::Visible) password = box.Password();
-    // Empty box for a saved network: try the saved password again.
+    // Casella vuota per una rete salvata: riprova con la password salvata.
     bool needed = n->NeedsPassword() && n->profile.empty();
     if ((needed || !password.empty()) && !wifi::PasswordOk(*n, password)) {
         v.wifiDetail.FindName(L"PingDiagWifiInfo")
             .as<TextBlock>()
-            .Text(n->auth == 9 ? T(L"Enter the password", L"Wpisz hasło") : T(L"The password has 8 to 63 characters", L"Hasło ma od 8 do 63 znaków"));
+            .Text(n->auth == 9 ? L"Inserisci la password" : L"La password ha da 8 a 63 caratteri");
         v.wifiHold = GetTickCount64() + 4000;
     } else {
         g_wifi.Connect(*n, password);
@@ -2936,31 +2958,31 @@ static void UpdateWifi(View& v) {
     std::wstring connected;
     for (auto& n : s.nets)
         if (n.connected) connected = n.name;
-    std::wstring sub = !s.wired.empty()     ? T(L"Internet goes through: ", L"Internet idzie przez: ") + s.wired
-                       : !connected.empty() ? T(L"Connected to: ", L"Połączono z: ") + connected
-                                            : std::wstring(T(L"Not connected", L"Nie połączono"));
-    SetHeader(v, T(L"Wi-Fi networks", L"Sieci Wi-Fi"), s.status == Status::loading ? T(L"Searching", L"Szukanie sieci") : sub, L"\xE701",
+    std::wstring sub = !s.wired.empty()     ? L"Internet passa da: " + s.wired
+                       : !connected.empty() ? L"Connesso a: " + connected
+                                            : std::wstring(L"Non connesso");
+    SetHeader(v, L"Reti Wi-Fi", s.status == Status::loading ? L"Ricerca" : sub, L"\xE701",
               Level::neutral);
 
-    PCWSTR empty = s.status == Status::loading     ? T(L"Searching for networks...", L"Szukanie sieci...")
-                   : s.status == Status::noAdapter ? T(L"No Wi-Fi adapter found", L"Nie znaleziono karty Wi-Fi")
-                   : s.status == Status::radioOff  ? T(L"Wi-Fi is off", L"Wi-Fi jest wyłączone")
+    PCWSTR empty = s.status == Status::loading     ? L"Ricerca reti..."
+                   : s.status == Status::noAdapter ? L"Nessun adattatore Wi-Fi trovato"
+                   : s.status == Status::radioOff  ? L"Wi-Fi è disattivato"
                    : s.status == Status::denied
-                       ? T(L"Windows hides the network list because location is off. Turn it on in Settings.", L"Windows ukrywa listę sieci, bo lokalizacja jest wyłączona. Włącz ją w Ustawieniach.")
-                   : s.nets.empty() ? T(L"No networks found", L"Nie widać żadnej sieci")
+                       ? L"Windows nasconde l'elenco delle reti perché la posizione è disattivata. Attivala nelle Impostazioni."
+                   : s.nets.empty() ? L"Nessuna rete trovata"
                                     : L"";
     auto message = v.Get<TextBlock>(L"PingDiagWifiEmpty");
     message.Text(empty);
     message.Visibility(*empty ? Visibility::Visible : Visibility::Collapsed);
     auto radio = v.Get<Button>(L"PingDiagWifiRadio");
-    SetButtonText(radio, s.status == Status::radioOff ? T(L"Turn Wi-Fi on", L"Włącz Wi-Fi") : T(L"Turn Wi-Fi off", L"Wyłącz Wi-Fi"));
+    SetButtonText(radio, s.status == Status::radioOff ? L"Attiva Wi-Fi" : L"Disattiva Wi-Fi");
     radio.IsEnabled(s.status == Status::ok || s.status == Status::radioOff);
 
     if (!v.wifiSelected.empty() && !SelectedNet(v)) {
         v.wifiSelected.clear();
         v.wifiRows.clear();
     }
-    // Rows keep their order while a network is open, so nothing moves under the mouse.
+    // Le righe mantengono l'ordine mentre una rete è aperta: nulla si muove sotto il mouse.
     if (!v.wifiSelected.empty()) {
         auto pos = [&](wifi::Net const& n) {
             return std::find(v.wifiOrder.begin(), v.wifiOrder.end(), n.ssid) - v.wifiOrder.begin();
@@ -2981,8 +3003,8 @@ static void UpdateWifi(View& v) {
             v.wifiClicks.push_back(
                 row.Click(winrt::auto_revoke, [ssid](IInspectable const&, RoutedEventArgs const&) {
                     if (g_unloading || !g_view) return;
-                    // The list changes on the next timer tick, not during the click:
-                    // rebuilding removes the row that is handling it.
+                    // L'elenco cambia al prossimo tick del timer, non durante il clic:
+                    // la ricostruzione rimuove la riga che sta gestendo l'evento.
                     g_view->wifiPicked = ssid;
                 }));
             items.Append(row);
@@ -2999,24 +3021,24 @@ static void UpdateWifi(View& v) {
         row.FindName(L"PingDiagAppName").as<TextBlock>().Text(n.name);
         row.FindName(L"PingDiagAppValue")
             .as<TextBlock>()
-            .Text(n.connected          ? T(L"Connected", L"Połączono")
-                  : !n.profile.empty() ? T(L"Saved", L"Zapisana")
-                  : !n.secured         ? T(L"Open", L"Otwarta")
+            .Text(n.connected          ? L"Connesso"
+                  : !n.profile.empty() ? L"Salvata"
+                  : !n.secured         ? L"Aperta"
                                        : L"");
     }
     if (GetTickCount64() > v.wifiHold) UpdateWifiDetail(v);
 }
 
-// Clicking a network expands its details, clicking again collapses them.
+// Cliccare una rete espande i dettagli, cliccare di nuovo li comprime.
 static void SelectNet(View& v, std::string const& ssid) {
     v.wifiSelected = v.wifiSelected == ssid ? std::string() : ssid;
     WifiPassword(v).Password(L"");
     v.wifiHold = 0;
-    v.wifiRows.clear();  // forces the list to be rebuilt
+    v.wifiRows.clear();  // forza la ricostruzione dell'elenco
     UpdateWifi(v);
 }
 
-// Starts or stops reading networks together with the view.
+// Avvia o ferma la lettura delle reti insieme alla vista.
 static void WatchWifi(View& v, bool on) {
     if (on == v.wifiOn) return;
     v.wifiOn = on;
@@ -3045,15 +3067,15 @@ static void ShowPage(View& v, Page page) {
     auto tool = [&](PCWSTR name, PCWSTR iconName, bool active, PCWSTR glyph, PCWSTR tip) {
         auto b = v.Get<Button>(name);
         v.Get<FontIcon>(iconName).Glyph(active ? L"\xE72B" : glyph);
-        ToolTipService::SetToolTip(b, winrt::box_value(active ? T(L"Back", L"Wróć") : tip));
-        Automation::AutomationProperties::SetName(b, active ? T(L"Back", L"Wróć") : tip);
+        ToolTipService::SetToolTip(b, winrt::box_value(active ? L"Indietro" : tip));
+        Automation::AutomationProperties::SetName(b, active ? L"Indietro" : tip);
     };
     tool(L"PingDiagHistoryButton", L"PingDiagHistoryButtonIcon", page == Page::history, L"\xE81C",
-         T(L"Problem history", L"Historia problemów"));
+         L"Cronologia problemi");
     tool(L"PingDiagPortsButton", L"PingDiagPortsButtonIcon", page == Page::ports, L"\xE839",
-         T(L"Ports in use", L"Zajęte porty"));
+         L"Porte in uso");
     tool(L"PingDiagWifiButton", L"PingDiagWifiButtonIcon", page == Page::wifi, L"\xE701",
-         T(L"Wi-Fi networks", L"Sieci Wi-Fi"));
+         L"Reti Wi-Fi");
     if (page == Page::history) FillHistory(v);
     if (page == Page::wifi) UpdateWifi(v);
     if (page == Page::ports) {
@@ -3067,20 +3089,20 @@ static void ShowPage(View& v, Page page) {
 
 static void CopyReport(View& v) {
     if (!v.haveSnap) return;
-    auto ms = [](int x) { return x < 0 ? std::wstring(T(L"no response", L"brak odpowiedzi")) : std::to_wstring(x) + L" ms"; };
+    auto ms = [](int x) { return x < 0 ? std::wstring(L"nessuna risposta") : std::to_wstring(x) + L" ms"; };
     SYSTEMTIME t;
     GetLocalTime(&t);
-    std::wstring r = std::wstring(T(L"Internet diagnosis, ", L"Diagnoza internetu, ")) + engine::DisplayDate(t) + L"\r\n" +
-                     GetStateText(v.snap.state).title + T(L"\r\nPing to ", L"\r\nPing do ") + g_cfg.target + L": " +
-                     ms(v.snap.ping) + T(L"\r\nJitter: ", L"\r\nWahania: ") + std::to_wstring(v.snap.jitter) +
-                     T(L" ms\r\nPacket loss: ", L" ms\r\nUtracone pakiety: ") + std::to_wstring(v.snap.loss) +
-                     L"%\r\nRouter: " + ms(v.snap.router) + T(L"\r\nFirst ISP hop: ", L"\r\nPierwszy węzeł dostawcy: ") +
-                     ms(v.snap.isp) + T(L"\r\nDownload: ", L"\r\nPobieranie: ") + Speed(v.snap.rxKBs) +
-                     T(L"\r\nUpload: ", L"\r\nWysyłanie: ") + Speed(v.snap.txKBs) +
-                     T(L"\r\nRestart the router? ", L"\r\nZrestartować router? ") + v.advice.restart + T(L"\r\nClose an app? ", L"\r\nZamknąć program? ") +
+    std::wstring r = std::wstring(L"Diagnosi internet, ") + engine::DisplayDate(t) + L"\r\n" +
+                     GetStateText(v.snap.state).title + L"\r\nPing verso " + g_cfg.target + L": " +
+                     ms(v.snap.ping) + L"\r\nJitter: " + std::to_wstring(v.snap.jitter) +
+                     L" ms\r\nPacchetti persi: " + std::to_wstring(v.snap.loss) +
+                     L"%\r\nRouter: " + ms(v.snap.router) + L"\r\nPrimo nodo provider: " +
+                     ms(v.snap.isp) + L"\r\nDownload: " + Speed(v.snap.rxKBs) +
+                     L"\r\nUpload: " + Speed(v.snap.txKBs) +
+                     L"\r\nRiavviare il router? " + v.advice.restart + L"\r\nChiudere un programma? " +
                      v.advice.program + L"\r\n" + (v.advice.note.empty() ? L"" : v.advice.note + L"\r\n");
     for (int i = 0; i < std::clamp(v.snap.appCount, 0, kMaxApps); i++)
-        r += std::wstring(i ? L"" : T(L"Internet usage:\r\n", L"Użycie internetu:\r\n")) + L"  " + v.snap.apps[i].name + L": " +
+        r += std::wstring(i ? L"" : L"Uso internet:\r\n") + L"  " + v.snap.apps[i].name + L": " +
              Speed(v.snap.apps[i].rxKBs + v.snap.apps[i].txKBs) + L"\r\n";
     bool copied = false;
     if (OpenClipboard(nullptr)) {
@@ -3094,7 +3116,7 @@ static void CopyReport(View& v) {
         }
         CloseClipboard();
     }
-    v.Get<TextBlock>(L"PingDiagPing").Text(copied ? T(L"Report copied", L"Skopiowano raport") : T(L"Not copied", L"Nie skopiowano"));
+    v.Get<TextBlock>(L"PingDiagPing").Text(copied ? L"Report copiato" : L"Copia non riuscita");
 }
 
 static void BuildPanel(View& v) {
@@ -3256,7 +3278,7 @@ static void CreateView(HWND taskbar) {
     v.buttonState = v.button.FindName(L"PingDiagButtonState").as<ContentControl>();
     v.buttonText = v.button.FindName(L"PingDiagText").as<TextBlock>();
     v.buttonText.Visibility(g_cfg.showText ? Visibility::Visible : Visibility::Collapsed);
-    // Fixed width: a changing number doesn't move the taskbar icons.
+    // Larghezza fissa: un numero che cambia non sposta le icone della barra.
     v.button.Width(g_cfg.showText ? 92 : 40);
     v.button.RenderTransform(v.shift);
     if (uint32_t n = root.ColumnDefinitions().Size()) Grid::SetColumnSpan(v.button, (int)n);
@@ -3267,6 +3289,7 @@ static void CreateView(HWND taskbar) {
     v.layout = root.LayoutUpdated(winrt::auto_revoke, [](IInspectable const&, IInspectable const&) {
         if (g_unloading || !g_view) return;
         try {
+            UpdateAnchor(*g_view);
             Place(*g_view);
         } catch (...) {
         }
@@ -3292,7 +3315,7 @@ static void CreateView(HWND taskbar) {
 
 static std::atomic<bool> g_rebuild{true};
 
-// Called every 2 s on the taskbar thread: adds the button, or recreates it with the taskbar.
+// Chiamata ogni 2 s sul thread della barra: aggiunge il pulsante o lo ricrea con la barra.
 static void Ensure() {
     if (g_unloading) return;
     try {
@@ -3322,7 +3345,7 @@ static DWORD WINAPI Worker(void*) {
     for (unsigned second = 0;; second++) {
         HWND h = FindTaskbar();
         if (h && second % 2 == 0) RunOnTaskbarThread(h, Ensure);
-        // Other explorer.exe processes have no taskbar and don't measure anything.
+        // Gli altri processi explorer.exe non hanno la barra e non misurano nulla.
         if (h && !tried) {
             tried = true;
 #ifdef _WIN64
@@ -3359,8 +3382,8 @@ static void Uninit() {
         WaitForSingleObject(g_worker, INFINITE);
         CloseHandle(g_worker);
     }
-    // The button must be gone before the library is unloaded, otherwise Explorer
-    // would call code that no longer exists.
+    // Il pulsante deve sparire prima di scaricare la libreria, altrimenti Explorer
+    // chiamerebbe codice che non esiste più.
     for (int i = 0; i < 50 && g_view; i++) {
         HWND h = FindTaskbar();
         if (!h || !RunOnTaskbarThread(h, RemoveView)) Sleep(100);
