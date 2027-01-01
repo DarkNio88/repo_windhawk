@@ -6,6 +6,8 @@
 // @description:it-IT Rende regolabile l'opacità dello sfondo della taskbar di Windows 11 (icone e testo restano visibili).
 // @version         1.1
 // @include         explorer.exe
+// @author          DarkNio
+// @github          https://github.com/DarkNio88/repo_windhawk
 // @architecture    x86-64
 // @compilerOptions -lole32 -loleaut32 -lruntimeobject
 // @license         MIT

@@ -5,7 +5,7 @@
 // @description     Un pulsante sulla barra delle applicazioni con il ping attuale e una finestrella che mostra da cosa dipendono i problemi di connessione: router, provider o un programma, più reti Wi-Fi, porte in uso e cronologia dei problemi
 // @version         1.0
 // @author          DarkNio
-// @github          https://github.com/DarkNio
+// @github          https://github.com/DarkNio88/repo_windhawk
 // @license         MIT
 // @include         explorer.exe
 // @include         windhawk.exe
@@ -18,8 +18,6 @@
 
 Un pulsante sulla barra delle applicazioni mostra il ping attuale. Cliccandolo si apre
 una finestrella che dice cos'è che non va e cosa fare al riguardo.
-
-![Ping Diagnostics](https://raw.githubusercontent.com/DarkNio/windhawk-mods/images/ping-diagnostics.png)
 
 * **Causa**: il router, il provider, una connessione congestionata o semplicemente un
   server lento. Passa il mouse sulle icone per vedere il tempo di risposta di ogni

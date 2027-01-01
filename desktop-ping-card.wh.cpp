@@ -4,6 +4,8 @@
 // @description     Desktop widget in the style of a dark server card: scrolling dotted heartbeat (ECG) ping trace, server name and online/offline status.
 // @version         1.9
 // @include         explorer.exe
+// @author          DarkNio
+// @github          https://github.com/DarkNio88/repo_windhawk
 // @architecture    x86-64
 // @compilerOptions -lgdiplus -liphlpapi -lgdi32 -luser32 -lws2_32 -lshell32 -ld3d11 -ldxgi -ldcomp -lole32 -luuid -DWIN32_LEAN_AND_MEAN
 // @license         MIT
