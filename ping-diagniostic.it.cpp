@@ -4,8 +4,8 @@
 // @name:it-IT      Diagnostica ping - Fork
 // @description     Un pulsante sulla barra delle applicazioni con il ping attuale e una finestrella che mostra da cosa dipendono i problemi di connessione: router, provider o un programma, più reti Wi-Fi, porte in uso e cronologia dei problemi
 // @version         1.0
-// @author          Parallax373
-// @github          https://github.com/Parallax373
+// @author          DarkNio
+// @github          https://github.com/DarkNio
 // @license         MIT
 // @include         explorer.exe
 // @include         windhawk.exe
@@ -19,7 +19,7 @@
 Un pulsante sulla barra delle applicazioni mostra il ping attuale. Cliccandolo si apre
 una finestrella che dice cos'è che non va e cosa fare al riguardo.
 
-![Ping Diagnostics](https://raw.githubusercontent.com/Parallax373/windhawk-mods/images/ping-diagnostics.png)
+![Ping Diagnostics](https://raw.githubusercontent.com/DarkNio/windhawk-mods/images/ping-diagnostics.png)
 
 * **Causa**: il router, il provider, una connessione congestionata o semplicemente un
   server lento. Passa il mouse sulle icone per vedere il tempo di risposta di ogni
@@ -2206,6 +2206,7 @@ struct View {
     bool anchorHadMargin = false;
     TranslateTransform shift;
     int gapPasses = 0;
+    ULONGLONG gapSince = 0;
 
     Button::Click_revoker click, portsClick, killClick, historyClick, copyClick, logClick;
     Grid::LayoutUpdated_revoker layout;
@@ -2234,6 +2235,7 @@ static void ReleaseGap(View& v) {
     }
     v.anchor = nullptr;
     v.gapPasses = 0;
+    v.gapSince = 0;
 }
 
 static FrameworkElement FindStartAnchor(View& v) {
@@ -2253,9 +2255,10 @@ static FrameworkElement FindStartAnchor(View& v) {
 }
 
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
+// In modalità tray lo spazio si apre col margine destro del repeater: la lista delle app
+// finisce prima e il tray non si sposta (stessa tecnica di taskbar-margin).
 static void UpdateAnchor(View& v) {
-    if (!g_cfg.atStart) return;
-    auto anchor = FindStartAnchor(v);
+    auto anchor = g_cfg.atStart ? FindStartAnchor(v) : v.repeater;
     if (!anchor) return;
     if (anchor != v.anchor) {
         ReleaseGap(v);
@@ -2265,18 +2268,43 @@ static void UpdateAnchor(View& v) {
                             DependencyProperty::UnsetValue();
         v.gapPasses = 0;
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
-              Automation::AutomationProperties::GetAutomationId(anchor).c_str());
+               Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
     double gap = v.button.Width() + 4;
-    if (v.gapPasses >= 40) return;
+    if (v.gapPasses >= 40) {
+        if (GetTickCount64() - v.gapSince > 1000)
+            v.gapPasses = 0;
+        else
+            return;
+    }
     Thickness m = v.anchorMargin;
     m.Right += gap;
     // Riassegnare solo se il margine reale è diverso: la barra può riscriverlo.
     Thickness cur = anchor.Margin();
     if (std::abs(cur.Right - m.Right) > 0.5 || std::abs(cur.Left - m.Left) > 0.5) {
+        if (v.gapPasses == 0) v.gapSince = GetTickCount64();
         anchor.Margin(m);
         v.gapPasses++;
     }
+}
+
+// Posizione dell'elemento dentro il contenitore dalla sola geometria di layout:
+// ActualOffset non legge le animazioni di scorrimento della barra, TransformToVisual sì.
+static bool LayoutOffsetWithin(FrameworkElement const& el, FrameworkElement const& top,
+                               double& x, double& y) {
+    x = y = 0;
+    try {
+        for (DependencyObject cur = el; cur; cur = VisualTreeHelper::GetParent(cur)) {
+            if (cur == top) return true;
+            if (auto u = cur.try_as<UIElement>()) {
+                auto o = u.ActualOffset();
+                x += o.x;
+                y += o.y;
+            }
+        }
+    } catch (...) {
+    }
+    return false;
 }
 
 // Sposta il pulsante in posizione. La trasformazione non fa ripartire il layout della barra.
@@ -2284,11 +2312,16 @@ static void Place(View& v) {
     double x;
     if (g_cfg.atStart) {
         if (!v.anchor) return;
-        x = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X +
-            v.anchor.ActualWidth() + 2;
+        double ax = 0, ay = 0;
+        if (!LayoutOffsetWithin(v.anchor, v.rootGrid, ax, ay))
+            ax = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
+        x = ax + v.anchor.ActualWidth() + 2;
     } else {
         if (!v.tray) return;
-        x = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X - v.button.Width() - 4;
+        double ax = 0, ay = 0;
+        if (!LayoutOffsetWithin(v.tray, v.rootGrid, ax, ay))
+            ax = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
+        x = ax - v.button.Width() - 4;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
 }
