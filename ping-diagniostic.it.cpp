@@ -75,6 +75,9 @@ Taskbar Fluent Media Player di Salyts (licenza MIT).
   - tray: A destra, prima dell'area di notifica e dell'orologio
 - showText: true
   $name: Mostra il numero sul pulsante
+- gap: 4
+  $name: Spazio attorno al pulsante (px)
+  $description: Spazio fra il pulsante e gli elementi vicini della barra
 - greenMax: 50
   $name: Verde fino a (ms)
 - yellowMax: 80
@@ -125,6 +128,7 @@ struct Config {
     int yellowMax = 80;
     int busyKBs = 2000;
     int logDays = 90;
+    int gap = 4;
     std::wstring target = L"1.1.1.1";
 };
 
@@ -139,6 +143,7 @@ static Config LoadConfig() {
     c.yellowMax = std::max(c.greenMax, Wh_GetIntSetting(L"yellowMax"));
     c.busyKBs = std::max(1, Wh_GetIntSetting(L"busyKBs"));
     c.logDays = std::max(1, Wh_GetIntSetting(L"logDays"));
+    c.gap = std::max(0, Wh_GetIntSetting(L"gap"));
     return c;
 }
 
@@ -2270,7 +2275,7 @@ static void UpdateAnchor(View& v) {
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
                Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
-    double gap = v.button.Width() + 4;
+    double gap = v.button.Width() + g_cfg.gap;
     if (v.gapPasses >= 40) {
         if (GetTickCount64() - v.gapSince > 1000)
             v.gapPasses = 0;
@@ -2315,13 +2320,13 @@ static void Place(View& v) {
         double ax = 0, ay = 0;
         if (!LayoutOffsetWithin(v.anchor, v.rootGrid, ax, ay))
             ax = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
-        x = ax + v.anchor.ActualWidth() + 2;
+        x = ax + v.anchor.ActualWidth() + g_cfg.gap;
     } else {
         if (!v.tray) return;
         double ax = 0, ay = 0;
         if (!LayoutOffsetWithin(v.tray, v.rootGrid, ax, ay))
             ax = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
-        x = ax - v.button.Width() - 4;
+        x = ax - v.button.Width() - g_cfg.gap;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
 }
