@@ -75,9 +75,12 @@ Taskbar Fluent Media Player di Salyts (licenza MIT).
   - tray: A destra, prima dell'area di notifica e dell'orologio
 - showText: true
   $name: Mostra il numero sul pulsante
+- gapLeft: 4
+  $name: Spazio a sinistra del pulsante (px)
+  $description: Spazio fra il pulsante e l'elemento che lo precede (Start o l'ultima app)
 - gap: 4
-  $name: Spazio attorno al pulsante (px)
-  $description: Spazio fra il pulsante e gli elementi vicini della barra
+  $name: Spazio a destra del pulsante (px)
+  $description: Spazio fra il pulsante e l'elemento che lo segue (la prima app o il tray)
 - greenMax: 50
   $name: Verde fino a (ms)
 - yellowMax: 80
@@ -129,6 +132,7 @@ struct Config {
     int busyKBs = 2000;
     int logDays = 90;
     int gap = 4;
+    int gapLeft = 4;
     std::wstring target = L"1.1.1.1";
 };
 
@@ -144,6 +148,7 @@ static Config LoadConfig() {
     c.busyKBs = std::max(1, Wh_GetIntSetting(L"busyKBs"));
     c.logDays = std::max(1, Wh_GetIntSetting(L"logDays"));
     c.gap = std::clamp(Wh_GetIntSetting(L"gap"), 0, 64);
+    c.gapLeft = std::clamp(Wh_GetIntSetting(L"gapLeft"), 0, 64);
     return c;
 }
 
@@ -2292,7 +2297,7 @@ static void UpdateAnchor(View& v) {
                Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
     // Spazio riservato: il pulsante più un gap su ciascun lato.
-    double gap = v.button.Width() + 2 * g_cfg.gap;
+    double gap = v.button.Width() + g_cfg.gapLeft + g_cfg.gap;
     if (v.gapPasses >= 40) {
         if (GetTickCount64() - v.gapSince > 1000)
             v.gapPasses = 0;
@@ -2340,7 +2345,7 @@ static void Place(View& v) {
         double ax = 0, ay = 0;
         if (!LayoutOffsetWithin(v.anchor, v.rootGrid, ax, ay))
             ax = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
-        x = ax + v.anchor.ActualWidth() + g_cfg.gap;
+        x = ax + v.anchor.ActualWidth() + g_cfg.gapLeft;
     } else {
         if (!v.tray) return;
         double ax = 0, ay = 0;
