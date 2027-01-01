@@ -2205,7 +2205,7 @@ struct View {
     Thickness anchorMargin{};
     bool anchorHadMargin = false;
     TranslateTransform shift;
-    double gap = 0;
+    int gapPasses = 0;
 
     Button::Click_revoker click, portsClick, killClick, historyClick, copyClick, logClick;
     Grid::LayoutUpdated_revoker layout;
@@ -2233,7 +2233,7 @@ static void ReleaseGap(View& v) {
         }
     }
     v.anchor = nullptr;
-    v.gap = 0;
+    v.gapPasses = 0;
 }
 
 static FrameworkElement FindStartAnchor(View& v) {
@@ -2263,15 +2263,19 @@ static void UpdateAnchor(View& v) {
         v.anchorMargin = anchor.Margin();
         v.anchorHadMargin = anchor.ReadLocalValue(FrameworkElement::MarginProperty()) !=
                             DependencyProperty::UnsetValue();
+        v.gapPasses = 0;
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
               Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
     double gap = v.button.Width() + 4;
-    if (std::abs(gap - v.gap) > 0.5) {
-        Thickness m = v.anchorMargin;
-        m.Right += gap;
+    if (v.gapPasses >= 40) return;
+    Thickness m = v.anchorMargin;
+    m.Right += gap;
+    // Riassegnare solo se il margine reale è diverso: la barra può riscriverlo.
+    Thickness cur = anchor.Margin();
+    if (std::abs(cur.Right - m.Right) > 0.5 || std::abs(cur.Left - m.Left) > 0.5) {
         anchor.Margin(m);
-        v.gap = gap;
+        v.gapPasses++;
     }
 }
 
@@ -3196,6 +3200,7 @@ static void CreateView(HWND taskbar) {
     v.layout = root.LayoutUpdated(winrt::auto_revoke, [](IInspectable const&, IInspectable const&) {
         if (g_unloading || !g_view) return;
         try {
+            UpdateAnchor(*g_view);
             Place(*g_view);
         } catch (...) {
         }
