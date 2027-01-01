@@ -2259,11 +2259,45 @@ static FrameworkElement FindStartAnchor(View& v) {
     return search ? search : start;
 }
 
+// Item del repeater che contiene il tray: il primo che non è un pulsante app.
+// Serve a non confondere il tray con l'ultima app.
+static FrameworkElement FindTrayItem(View& v) {
+    if (!v.tray) return nullptr;
+    try {
+        DependencyObject cur = v.tray;
+        while (auto parent = VisualTreeHelper::GetParent(cur)) {
+            if (parent == v.repeater) return cur.try_as<FrameworkElement>();
+            cur = parent;
+        }
+    } catch (...) {
+    }
+    return nullptr;
+}
+
+// Ultimo item visibile del repeater che non è il tray: è l'ultima app della barra.
+static FrameworkElement FindLastApp(View& v) {
+    FrameworkElement last{nullptr}, trayItem = FindTrayItem(v);
+    try {
+        int n = VisualTreeHelper::GetChildrenCount(v.repeater);
+        for (int i = 0; i < n; i++) {
+            auto c = VisualTreeHelper::GetChild(v.repeater, i).try_as<FrameworkElement>();
+            if (!c || c == trayItem || c.ActualWidth() < 1) continue;
+            last = c;
+        }
+    } catch (...) {
+    }
+    return last;
+}
+
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
-// In modalità tray lo spazio si apre col margine destro del repeater: la lista delle app
-// finisce prima e il tray non si sposta (stessa tecnica di taskbar-margin).
+// In modalità tray il pulsante si posiziona rispetto all'ultima app, quindi lo spazio fra
+// app e pulsante è esattamente il gap: qui non serve riservare nulla.
 static void UpdateAnchor(View& v) {
-    auto anchor = g_cfg.atStart ? FindStartAnchor(v) : v.repeater;
+    if (!g_cfg.atStart) {
+        ReleaseGap(v);
+        return;
+    }
+    auto anchor = FindStartAnchor(v);
     if (!anchor) return;
     if (anchor != v.anchor) {
         ReleaseGap(v);
@@ -2275,9 +2309,7 @@ static void UpdateAnchor(View& v) {
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
                Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
-    // Doppio margine: uno diventa lo spazio fra anchor e pulsante, l'altro lo spazio
-    // fra pulsante e l'elemento successivo (o il tray). Così il gap si vede su entrambi i lati.
-    double gap = v.button.Width() + 2 * g_cfg.gap;
+    double gap = v.button.Width() + g_cfg.gap;
     if (v.gapPasses >= 40) {
         if (GetTickCount64() - v.gapSince > 1000)
             v.gapPasses = 0;
@@ -2324,11 +2356,12 @@ static void Place(View& v) {
             ax = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
         x = ax + v.anchor.ActualWidth() + g_cfg.gap;
     } else {
-        if (!v.tray) return;
+        auto last = FindLastApp(v);
+        if (!last) return;
         double ax = 0, ay = 0;
-        if (!LayoutOffsetWithin(v.tray, v.rootGrid, ax, ay))
-            ax = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
-        x = ax - v.button.Width() - g_cfg.gap;
+        if (!LayoutOffsetWithin(last, v.rootGrid, ax, ay))
+            ax = last.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
+        x = ax + last.ActualWidth() + g_cfg.gap;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
 }
