@@ -1,7 +1,7 @@
 // ==WindhawkMod==
-// @id              ping-diagnostics-fork
-// @name            Ping Diagnostics - Fork
-// @name:it-IT      Diagnostica ping - Fork
+// @id              ping-diagnostics
+// @name            Ping Diagnostics
+// @name:it-IT      Diagnostica ping
 // @description     Un pulsante sulla barra delle applicazioni con il ping attuale e una finestrella che mostra da cosa dipendono i problemi di connessione: router, provider o un programma, più reti Wi-Fi, porte in uso e cronologia dei problemi
 // @version         1.0
 // @author          DarkNio
