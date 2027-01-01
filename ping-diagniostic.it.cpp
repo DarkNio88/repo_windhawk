@@ -2292,6 +2292,7 @@ static FrameworkElement FindLastApp(View& v) {
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
 // In start mode lo spazio si apre col margine destro dell'anchor; in tray mode col margine
 // sinistro dell'item del tray, così la lista app si accorcia e il pulsante resta nel buco.
+// Poi il pulsante si posa a ultima app + gap, quindi il gap è quello visibile fra i due.
 static void UpdateAnchor(View& v) {
     auto anchor = g_cfg.atStart ? FindStartAnchor(v) : FindTrayItem(v);
     if (!anchor) return;
