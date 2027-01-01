@@ -143,7 +143,7 @@ static Config LoadConfig() {
     c.yellowMax = std::max(c.greenMax, Wh_GetIntSetting(L"yellowMax"));
     c.busyKBs = std::max(1, Wh_GetIntSetting(L"busyKBs"));
     c.logDays = std::max(1, Wh_GetIntSetting(L"logDays"));
-    c.gap = std::max(0, Wh_GetIntSetting(L"gap"));
+    c.gap = std::clamp(Wh_GetIntSetting(L"gap"), 0, 64);
     return c;
 }
 
@@ -2275,7 +2275,9 @@ static void UpdateAnchor(View& v) {
         Wh_Log(L"Button placed after: %s / %s", anchor.Name().c_str(),
                Automation::AutomationProperties::GetAutomationId(anchor).c_str());
     }
-    double gap = v.button.Width() + g_cfg.gap;
+    // Doppio margine: uno diventa lo spazio fra anchor e pulsante, l'altro lo spazio
+    // fra pulsante e l'elemento successivo (o il tray). Così il gap si vede su entrambi i lati.
+    double gap = v.button.Width() + 2 * g_cfg.gap;
     if (v.gapPasses >= 40) {
         if (GetTickCount64() - v.gapSince > 1000)
             v.gapPasses = 0;
