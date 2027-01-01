@@ -2333,6 +2333,7 @@ static void Place(View& v) {
         double ax = 0, ay = 0;
         if (!LayoutOffsetWithin(v.tray, v.rootGrid, ax, ay))
             ax = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
+        // Adiacente al tray: il pulsante finisce esattamente dove inizia il tray.
         x = ax - v.button.Width() - g_cfg.gap;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
