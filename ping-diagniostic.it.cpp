@@ -2274,25 +2274,10 @@ static FrameworkElement FindTrayItem(View& v) {
     return nullptr;
 }
 
-// Ultimo item visibile del repeater che non è il tray: è l'ultima app della barra.
-static FrameworkElement FindLastApp(View& v) {
-    FrameworkElement last{nullptr}, trayItem = FindTrayItem(v);
-    try {
-        int n = VisualTreeHelper::GetChildrenCount(v.repeater);
-        for (int i = 0; i < n; i++) {
-            auto c = VisualTreeHelper::GetChild(v.repeater, i).try_as<FrameworkElement>();
-            if (!c || c == trayItem || c.ActualWidth() < 1) continue;
-            last = c;
-        }
-    } catch (...) {
-    }
-    return last;
-}
-
 // Sceglie l'elemento che il pulsante segue e fa spazio dopo di esso. Una volta al secondo.
 // In start mode lo spazio si apre col margine destro dell'anchor; in tray mode col margine
-// sinistro dell'item del tray, così la lista app si accorcia e il pulsante resta nel buco.
-// Poi il pulsante si posa a ultima app + gap, quindi il gap è quello visibile fra i due.
+// sinistro dell'item del tray, così la lista app si accorcia e il pulsante sta subito prima
+// del tray. Il gap è la distanza dal tray.
 static void UpdateAnchor(View& v) {
     auto anchor = g_cfg.atStart ? FindStartAnchor(v) : FindTrayItem(v);
     if (!anchor) return;
@@ -2357,12 +2342,11 @@ static void Place(View& v) {
             ax = v.anchor.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
         x = ax + v.anchor.ActualWidth() + g_cfg.gap;
     } else {
-        auto last = FindLastApp(v);
-        if (!last) return;
+        if (!v.tray) return;
         double ax = 0, ay = 0;
-        if (!LayoutOffsetWithin(last, v.rootGrid, ax, ay))
-            ax = last.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
-        x = ax + last.ActualWidth() + g_cfg.gap;
+        if (!LayoutOffsetWithin(v.tray, v.rootGrid, ax, ay))
+            ax = v.tray.TransformToVisual(v.rootGrid).TransformPoint({0, 0}).X;
+        x = ax - v.button.Width() - g_cfg.gap;
     }
     if (std::abs(v.shift.X() - x) > 0.5) v.shift.X(x);
 }
